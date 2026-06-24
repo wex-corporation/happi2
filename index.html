@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RIPVAULT — Design System & Screens</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="shell">
+  <!-- ===== Prototype chrome ===== -->
+  <div class="shell__brand">
+    <div class="logo"><span class="mark"></span> RIP<b>VAULT</b></div>
+  </div>
+  <div class="shell__top">
+    <div class="crumb">Prototype · <b id="crumb">Landing</b></div>
+    <div class="spacer"></div>
+    <div class="device-toggle" id="deviceToggle">
+      <button data-dev="desktop" class="on">🖥 Desktop</button>
+      <button data-dev="mobile">📱 Mobile</button>
+    </div>
+    <div class="tag-ver">v0.9 · Neon Arcade Vault</div>
+  </div>
+
+  <!-- ===== Screen navigator ===== -->
+  <nav class="shell__nav" id="nav">
+    <div class="nav-group">Marketing</div>
+    <a class="nav-item on" data-screen="landing"><span class="ix">✦</span> Landing / Hero <span class="num">01</span></a>
+    <a class="nav-item" data-screen="onboard"><span class="ix">⚡</span> Onboarding · Wallet <span class="num">02</span></a>
+    <div class="nav-group">Core · KREAM-style P2P</div>
+    <a class="nav-item" data-screen="home"><span class="ix">◎</span> Home / Discover <span class="num">03</span></a>
+    <a class="nav-item" data-screen="market"><span class="ix">▦</span> Marketplace <span class="num">04</span></a>
+    <a class="nav-item" data-screen="card"><span class="ix">❖</span> Card Detail <span class="num">05</span></a>
+    <a class="nav-item" data-screen="trade"><span class="ix">⇅</span> Buy / Sell Ladder <span class="num">06</span></a>
+    <div class="nav-group">Gacha · Random Box</div>
+    <a class="nav-item" data-screen="boxes"><span class="ix">🎁</span> Random Box Store <span class="num">07</span></a>
+    <a class="nav-item" data-screen="open"><span class="ix">💥</span> Pack Opening <span class="num">08</span></a>
+    <div class="nav-group">Collection & Trust</div>
+    <a class="nav-item" data-screen="collection"><span class="ix">▤</span> My Collection <span class="num">09</span></a>
+    <a class="nav-item" data-screen="vault"><span class="ix">🛡</span> Vault & Auth <span class="num">10</span></a>
+    <div class="nav-group">Social</div>
+    <a class="nav-item" data-screen="community"><span class="ix">✺</span> Community Feed <span class="num">11</span></a>
+    <a class="nav-item" data-screen="bet"><span class="ix">⚔</span> Card Wager / Bet <span class="num">12</span></a>
+    <a class="nav-item" data-screen="leaders"><span class="ix">🏆</span> Leaderboards <span class="num">13</span></a>
+    <a class="nav-item" data-screen="profile"><span class="ix">👤</span> Public Profile <span class="num">14</span></a>
+    <div class="nav-group">Account & Admin</div>
+    <a class="nav-item" data-screen="wallet"><span class="ix">◈</span> Wallet · USDT <span class="num">15</span></a>
+    <a class="nav-item" data-screen="admin"><span class="ix">⚙</span> Admin · Box Builder <span class="num">16</span></a>
+  </nav>
+
+  <!-- ===== Stage ===== -->
+  <div class="shell__stage" id="stage" data-device="desktop">
+   <div class="viewport">
+
+    <!-- ============ 01 LANDING ============ -->
+    <section class="screen on" id="s-landing">
+      <div class="app">
+        <div data-appbar="landing"></div>
+        <div class="hero">
+          <span class="eyebrow">◉ 312,840 physical cards vaulted · 7 countries</span>
+          <h1>RIP IT. OWN IT.<br><span class="holo-text">TRADE IT ANYWHERE.</span></h1>
+          <p class="lede">Real graded Pokémon & Yu-Gi-Oh! cards, tokenized 1:1 and held in insured global vaults. Open packs, trade peer-to-peer in USDT, and flex your collection.</p>
+          <div class="cta-row">
+            <button class="btn btn--hot btn--lg" data-go="boxes">🎁 Open a Pack</button>
+            <button class="btn btn--ghost btn--lg" data-go="market">Browse Market →</button>
+          </div>
+          <div class="hero-cards" id="heroCards"></div>
+          <div class="trust-strip">
+            <div class="t"><b>$48.2M</b><span>Lifetime volume</span></div>
+            <div class="t"><b>312,840</b><span>Cards vaulted</span></div>
+            <div class="t"><b>0%</b><span>P2P maker fee</span></div>
+            <div class="t"><b>Chainlink VRF</b><span>Provable odds</span></div>
+            <div class="t"><b>7</b><span>Vault countries</span></div>
+          </div>
+        </div>
+        <div class="feature-row">
+          <div class="panel fcard"><div class="ic">⇅</div><h3>Single-Price P2P</h3><p>KREAM-style instant buy at lowest ask or sell to highest bid. No haggling, one tap, real liquidity.</p></div>
+          <div class="panel fcard"><div class="ic">🛡</div><h3>Real, Vaulted, Insured</h3><p>Every NFT is backed 1:1 by a graded slab in a Brink's-class vault. Redeem the physical anytime.</p></div>
+          <div class="panel fcard"><div class="ic">⚔</div><h3>Wager Your Cards</h3><p>Stake cards in 1v1 duels and community pots. Winner takes the vault. Provably fair settlement.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 02 ONBOARDING ============ -->
+    <section class="screen" id="s-onboard">
+      <div class="app">
+        <div class="onb">
+          <div class="logo" style="justify-content:center;font-size:22px;margin-bottom:8px"><span class="mark"></span> RIP<b>VAULT</b></div>
+          <div class="step-dots"><i class="on"></i><i></i><i></i></div>
+          <h1 style="font-size:30px">Your vault, in 10 seconds.</h1>
+          <p class="muted mt" style="margin-bottom:24px">No seed phrases. We spin up a self-custodial smart wallet for you — gas is on us, on every chain.</p>
+          <div class="method"><div class="mi">✉️</div><div style="text-align:left"><div style="font-weight:700">Continue with Email</div><div class="xs muted">Embedded smart account · ERC-4337</div></div><div style="margin-left:auto">→</div></div>
+          <div class="method"><div class="mi"></div><div style="text-align:left"><div style="font-weight:700">Continue with Apple</div><div class="xs muted">Passkey secured</div></div><div style="margin-left:auto">→</div></div>
+          <div class="method"><div class="mi">🔗</div><div style="text-align:left"><div style="font-weight:700">Connect existing wallet</div><div class="xs muted">MetaMask · Phantom · WalletConnect</div></div><div style="margin-left:auto">→</div></div>
+          <div class="panel mt2" style="text-align:left;display:flex;gap:12px;align-items:center">
+            <div style="font-size:24px">🌐</div>
+            <div class="small muted">Chain-abstracted: hold one USDT balance, we route across Polygon, Base & Solana automatically. You never pick a network.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 03 HOME ============ -->
+    <section class="screen" id="s-home">
+      <div class="app">
+        <div data-appbar="home"></div>
+        <div class="pad col">
+          <div class="between">
+            <div><div class="muted small">gm, collector</div><div class="hello">Welcome back, <b>Kaito</b> 👋</div></div>
+            <button class="btn btn--hot" data-go="boxes">🎁 Open a Pack</button>
+          </div>
+          <div class="ticker"><div class="ticker__track" id="ticker"></div></div>
+          <div class="drop-banner">
+            <span class="chip chip--live"><span class="dot"></span> LIVE DROP</span>
+            <h2 style="font-size:30px;margin-top:10px">Crimson Dragon · Genesis Box</h2>
+            <p class="muted" style="max-width:420px;margin-top:6px">1,000 sealed boxes. Pull rate for Mythic secret rares: 0.8%. Settled on-chain with Chainlink VRF.</p>
+            <div class="countdown" id="cd">
+              <div class="cd-box"><b>02</b><span>HRS</span></div>
+              <div class="cd-box"><b>41</b><span>MIN</span></div>
+              <div class="cd-box"><b>09</b><span>SEC</span></div>
+              <button class="btn btn--cyan" style="margin-left:8px" data-go="boxes">View Box →</button>
+            </div>
+          </div>
+          <div class="grid-4">
+            <div class="stat"><div class="k">Portfolio Value</div><div class="v mono">$18,420</div><div class="d pos">▲ 6.2% (24h)</div></div>
+            <div class="stat"><div class="k">Cards Owned</div><div class="v mono">147</div><div class="d muted">12 mythic</div></div>
+            <div class="stat"><div class="k">Global Rank</div><div class="v mono">#212</div><div class="d pos">▲ 38</div></div>
+            <div class="stat"><div class="k">USDT Balance</div><div class="v mono">$2,310</div><div class="d muted">across 3 chains</div></div>
+          </div>
+          <div class="wrap-2col">
+            <div class="col">
+              <div class="section-h"><h2>Trending Now</h2><a class="link" data-go="market">All market →</a></div>
+              <div class="cardgrid" data-cards="trending" data-n="5"></div>
+            </div>
+            <div class="panel" style="padding:0;overflow:hidden">
+              <div class="section-h" style="padding:16px 16px 0"><h2 style="font-size:18px">🔥 Live Pulls</h2><span class="chip chip--live" style="margin-left:auto"><span class="dot"></span></span></div>
+              <div id="liveFeed"></div>
+            </div>
+          </div>
+        </div>
+        <div data-tabbar="home"></div>
+      </div>
+    </section>
+
+    <!-- ============ 04 MARKETPLACE ============ -->
+    <section class="screen" id="s-market">
+      <div class="app">
+        <div data-appbar="market"></div>
+        <div class="pad">
+          <div class="between" style="margin-bottom:18px">
+            <h1 style="font-size:28px">Marketplace</h1>
+            <div class="center">
+              <span class="chip chip--ghost">312,840 listed</span>
+              <button class="btn btn--sm">↕ Lowest Ask</button>
+            </div>
+          </div>
+          <div class="filters">
+            <button class="fbtn on">All</button>
+            <button class="fbtn">⚡ Pokémon</button>
+            <button class="fbtn">🐉 Yu-Gi-Oh!</button>
+            <button class="fbtn">🏀 Sports</button>
+            <span style="width:1px;height:24px;background:var(--line)"></span>
+            <button class="fbtn">Common</button>
+            <button class="fbtn">Rare</button>
+            <button class="fbtn">Epic</button>
+            <button class="fbtn">Legendary</button>
+            <button class="fbtn">✦ Mythic</button>
+            <span style="width:1px;height:24px;background:var(--line)"></span>
+            <button class="fbtn">PSA 10</button>
+            <button class="fbtn">Vaulted · US</button>
+          </div>
+          <div class="cardgrid" data-cards="market" data-n="15"></div>
+        </div>
+        <div data-tabbar="market"></div>
+      </div>
+    </section>
+
+    <!-- ============ 05 CARD DETAIL ============ -->
+    <section class="screen" id="s-card">
+      <div class="app">
+        <div data-appbar="market"></div>
+        <div class="pd">
+          <div class="pd__card">
+            <div id="pdCard"></div>
+            <div class="center" style="justify-content:center;margin-top:14px;gap:8px">
+              <span class="chip chip--mythic">✦ Mythic</span>
+              <span class="chip chip--ghost">#0004 / 102</span>
+              <span class="chip chip--ghost">PSA 10</span>
+            </div>
+          </div>
+          <div>
+            <div class="muted small">Pokémon TCG · Base Set · 1st Edition · Holo</div>
+            <h1>Charizard</h1>
+            <div class="priceblock">
+              <div class="pb ask"><div class="k">Lowest Ask</div><div class="v">$1,240</div></div>
+              <div class="pb bid"><div class="k">Highest Bid</div><div class="v">$1,108</div></div>
+              <div class="pb"><div class="k">Last Sale</div><div class="v" style="color:var(--ink)">$1,190</div></div>
+            </div>
+            <div class="trade-cta">
+              <button class="btn btn--hot btn--lg" data-go="trade">Buy now · $1,240</button>
+              <button class="btn btn--cyan btn--lg" data-go="trade">Place bid</button>
+            </div>
+            <div class="panel" style="padding:14px 18px">
+              <div class="between"><span class="small muted">90-day price</span><span class="small pos mono">▲ 18.4%</span></div>
+              <svg class="chart" id="pdChart" viewBox="0 0 600 150" preserveAspectRatio="none"></svg>
+            </div>
+            <div class="grid-2 mt">
+              <div class="panel">
+                <h3 style="font-size:15px;margin-bottom:10px">Vault & Authenticity</h3>
+                <div class="cert"><div class="seal">PSA</div><div><div style="font-weight:700;font-size:13px">PSA 10 · Gem Mint</div><div class="xs muted mono">Cert #91042277 · verified on-chain</div></div></div>
+                <div class="spec mt"><span class="k">Vault location</span><span>🇸🇬 Singapore FreePort</span></div>
+                <div class="spec"><span class="k">Insured value</span><span class="mono">$1,500</span></div>
+                <button class="btn btn--sm btn--block mt" data-go="vault">View vault proof →</button>
+              </div>
+              <div class="panel">
+                <h3 style="font-size:15px;margin-bottom:10px">On-chain</h3>
+                <div class="spec"><span class="k">Standard</span><span class="mono">ERC-721</span></div>
+                <div class="spec"><span class="k">Settled chain</span><span>Polygon PoS</span></div>
+                <div class="spec"><span class="k">Token ID</span><span class="mono">#0x1a..42</span></div>
+                <div class="spec"><span class="k">Royalty</span><span class="mono">1% creator</span></div>
+                <div class="spec"><span class="k">Owners</span><span>14 historical</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div data-tabbar="market"></div>
+      </div>
+    </section>
+
+    <!-- ============ 06 BUY/SELL LADDER ============ -->
+    <section class="screen" id="s-trade">
+      <div class="app">
+        <div data-appbar="market"></div>
+        <div class="pad">
+          <div style="max-width:760px;margin:0 auto">
+            <div class="between" style="margin-bottom:18px"><h1 style="font-size:26px">Buy · Charizard</h1><span class="chip chip--mythic">✦ Mythic</span></div>
+            <div class="grid-2">
+              <div class="panel">
+                <div class="center" style="margin-bottom:14px"><button class="btn btn--sm btn--hot">Buy</button><button class="btn btn--sm btn--ghost">Place Bid</button></div>
+                <div class="ladder">
+                  <div class="lr ask"><div class="bar" style="width:30%"></div><span>$1,310</span><span class="muted">ask</span><span style="text-align:right">3</span></div>
+                  <div class="lr ask"><div class="bar" style="width:45%"></div><span>$1,275</span><span class="muted">ask</span><span style="text-align:right">5</span></div>
+                  <div class="lr ask"><div class="bar" style="width:80%"></div><span>$1,240</span><span class="muted">ask</span><span style="text-align:right">9</span></div>
+                  <div class="spread">— SPREAD $132 (10.6%) —</div>
+                  <div class="lr bid"><div class="bar" style="width:75%"></div><span>$1,108</span><span class="muted">bid</span><span style="text-align:right">7</span></div>
+                  <div class="lr bid"><div class="bar" style="width:40%"></div><span>$1,090</span><span class="muted">bid</span><span style="text-align:right">4</span></div>
+                  <div class="lr bid"><div class="bar" style="width:25%"></div><span>$1,055</span><span class="muted">bid</span><span style="text-align:right">2</span></div>
+                </div>
+              </div>
+              <div class="panel" style="display:flex;flex-direction:column">
+                <h3 style="font-size:15px">Order summary</h3>
+                <div class="spec mt"><span class="k">Lowest ask</span><span class="mono">$1,240.00</span></div>
+                <div class="spec"><span class="k">Taker fee (2%)</span><span class="mono">$24.80</span></div>
+                <div class="spec"><span class="k">Vault & insurance</span><span class="mono">$3.00</span></div>
+                <div class="spec"><span class="k">Network gas</span><span class="mono pos">Sponsored</span></div>
+                <div class="spec" style="font-size:16px"><span class="k" style="color:var(--ink)">Total (USDT)</span><span class="mono" style="font-weight:700">$1,267.80</span></div>
+                <div style="flex:1"></div>
+                <div class="bal-pill" style="margin:12px 0;justify-content:center"><span class="usdt">₮</span> Balance: 2,310.00 USDT</div>
+                <button class="btn btn--hot btn--lg btn--block" data-toast="Purchase confirmed — NFT minted to your vault">Confirm Buy · 1,267.80 USDT</button>
+                <p class="xs muted mt" style="text-align:center">Chain-abstracted · routed via Polygon · gas sponsored by RIPVAULT paymaster</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div data-tabbar="market"></div>
+      </div>
+    </section>
+
+    <!-- ============ 07 BOXES ============ -->
+    <section class="screen" id="s-boxes">
+      <div class="app">
+        <div data-appbar="boxes"></div>
+        <div class="pad">
+          <div class="between" style="margin-bottom:6px"><h1 style="font-size:28px">Random Boxes</h1><span class="chip chip--ghost">⛓ Chainlink VRF verified odds</span></div>
+          <p class="muted small" style="margin-bottom:18px">Official RIPVAULT boxes. Every pull is a real graded card shipped to a global vault. Pay in USDT.</p>
+          <div class="grid-3" id="boxGrid"></div>
+        </div>
+        <div data-tabbar="boxes"></div>
+      </div>
+    </section>
+
+    <!-- ============ 08 PACK OPENING ============ -->
+    <section class="screen" id="s-open">
+      <div class="app">
+        <div data-appbar="boxes"></div>
+        <div class="opener" id="opener">
+          <div class="rays"></div>
+          <div class="confetti" id="confetti"></div>
+          <div class="flash" id="flash"></div>
+          <div id="preReveal" style="display:flex;flex-direction:column;align-items:center;gap:22px">
+            <span class="chip chip--mythic">Crimson Dragon · Genesis Box</span>
+            <div class="pack3d" id="pack3d"><div class="tear"></div><div class="plogo">RIP<br>VAULT</div></div>
+            <p class="muted small">Tap the pack to rip · provably fair via Chainlink VRF</p>
+            <button class="btn btn--hot btn--lg" id="ripBtn">💥 RIP THE PACK</button>
+          </div>
+          <div class="reveal-stage" id="revealStage">
+            <div class="rarity-banner" id="rarityBanner">MYTHIC PULL!</div>
+            <div class="reveal-card" id="revealCard"></div>
+            <div class="center" style="justify-content:center">
+              <button class="btn btn--cyan" data-toast="Sent to your vault">⊕ Keep in Vault</button>
+              <button class="btn btn--lime" data-toast="Listed at lowest ask">⇅ Quick-list</button>
+              <button class="btn btn--ghost" id="ripAgain">Open another →</button>
+            </div>
+          </div>
+        </div>
+        <div data-tabbar="boxes"></div>
+      </div>
+    </section>
+
+    <!-- ============ 09 COLLECTION ============ -->
+    <section class="screen" id="s-collection">
+      <div class="app">
+        <div data-appbar="collection"></div>
+        <div class="pad col">
+          <div class="between"><h1 style="font-size:28px">My Collection</h1><button class="btn btn--sm" data-go="vault">🛡 Manage vault</button></div>
+          <div class="wrap-2col">
+            <div class="grid-3">
+              <div class="stat"><div class="k">Total Value</div><div class="v mono">$18,420</div><div class="d pos">▲ 6.2%</div></div>
+              <div class="stat"><div class="k">Cards</div><div class="v mono">147</div><div class="d muted">across 9 sets</div></div>
+              <div class="stat"><div class="k">Rarest</div><div class="v" style="font-size:18px">Charizard</div><div class="d" style="color:var(--r-mythic)">Mythic</div></div>
+            </div>
+            <div class="panel center" style="gap:18px">
+              <div class="donut"><b>147</b></div>
+              <div class="legend">
+                <div class="lg"><i style="background:var(--r-mythic)"></i> Mythic · 12</div>
+                <div class="lg"><i style="background:var(--r-legendary)"></i> Legendary · 19</div>
+                <div class="lg"><i style="background:var(--r-epic)"></i> Epic · 33</div>
+                <div class="lg"><i style="background:var(--r-rare)"></i> Rare · 41</div>
+                <div class="lg"><i style="background:var(--r-common)"></i> Common · 42</div>
+              </div>
+            </div>
+          </div>
+          <div class="binder-tabs">
+            <button class="fbtn on">All sets</button><button class="fbtn">Pokémon · Base</button><button class="fbtn">Jungle</button><button class="fbtn">Yu-Gi-Oh! · LOB</button><button class="fbtn">⊕ Duplicates</button>
+          </div>
+          <div class="cardgrid" data-cards="collection" data-n="10"></div>
+        </div>
+        <div data-tabbar="collection"></div>
+      </div>
+    </section>
+
+    <!-- ============ 10 VAULT & AUTH ============ -->
+    <section class="screen" id="s-vault">
+      <div class="app">
+        <div data-appbar="collection"></div>
+        <div class="pad col">
+          <h1 style="font-size:28px">Vault & Authentication</h1>
+          <div class="worldmap">
+            <div class="grid-dots"></div>
+            <div class="pin" style="left:20%;top:42%"><div class="ring"></div><div class="dot"></div><span class="lbl">🇺🇸 Delaware · 142k cards</span></div>
+            <div class="pin" style="left:47%;top:34%"><div class="ring"></div><div class="dot"></div><span class="lbl">🇨🇭 Geneva FreePort</span></div>
+            <div class="pin" style="left:78%;top:52%"><div class="ring"></div><div class="dot"></div><span class="lbl">🇸🇬 Singapore · yours</span></div>
+            <div class="pin" style="left:84%;top:38%"><div class="ring"></div><div class="dot"></div><span class="lbl">🇯🇵 Tokyo</span></div>
+            <div class="pin" style="left:72%;top:70%"><div class="ring"></div><div class="dot"></div><span class="lbl">🇦🇺 Sydney</span></div>
+          </div>
+          <div class="wrap-2col">
+            <div class="panel">
+              <div class="between" style="margin-bottom:14px"><h3 style="font-size:16px">Charizard — Vault Record</h3><span class="chip chip--rare">🇸🇬 Singapore FreePort</span></div>
+              <div class="vault-proof">
+                <div class="vp">📸<span class="tag">front_hi-res.jpg</span></div>
+                <div class="vp">📸<span class="tag">back_hi-res.jpg</span></div>
+                <div class="vp">🎬<span class="tag">intake.mp4</span></div>
+                <div class="vp">🔬<span class="tag">uv_scan.jpg</span></div>
+                <div class="vp">🏷<span class="tag">slab_macro.jpg</span></div>
+                <div class="vp">📍<span class="tag">shelf_id.jpg</span></div>
+              </div>
+              <div class="cert mt"><div class="seal">✓</div><div><div style="font-weight:700;font-size:13px">Proof of Integrity hash matches</div><div class="xs muted mono">keccak256 0x91f2…a47c · last audit 2026-06-12</div></div></div>
+            </div>
+            <div class="col">
+              <div class="panel">
+                <h3 style="font-size:15px;margin-bottom:8px">Redeem physical</h3>
+                <p class="small muted">Burn the NFT to ship the real slab to your door, anywhere worldwide.</p>
+                <div class="spec mt"><span class="k">Ship to</span><span>🇰🇷 Seoul, KR</span></div>
+                <div class="spec"><span class="k">Insured courier</span><span class="mono">$18.00</span></div>
+                <div class="spec"><span class="k">Est. delivery</span><span>3–5 days</span></div>
+                <button class="btn btn--hot btn--block mt" data-toast="Redemption requested — NFT will burn on handoff">🔥 Burn & Redeem</button>
+              </div>
+              <div class="panel small">
+                <h3 style="font-size:15px;margin-bottom:8px">Custody chain</h3>
+                <div class="spec"><span class="k">Insurer</span><span>Lloyd's of London</span></div>
+                <div class="spec"><span class="k">Grader</span><span>PSA / BGS / CGC</span></div>
+                <div class="spec"><span class="k">Storage</span><span class="pos">Free · no time limit</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div data-tabbar="collection"></div>
+      </div>
+    </section>
+
+    <!-- ============ 11 COMMUNITY ============ -->
+    <section class="screen" id="s-community">
+      <div class="app">
+        <div data-appbar="community"></div>
+        <div class="pad">
+          <div class="wrap-2col">
+            <div class="col">
+              <div class="between"><h1 style="font-size:26px">Community</h1>
+                <div class="center"><button class="fbtn on">For You</button><button class="fbtn">Following</button><button class="fbtn">🔥 Flexes</button></div></div>
+              <div class="panel post">
+                <div class="head"><div class="av"></div><div><div class="nm">RyuMaster <span class="chip chip--mythic" style="font-size:9px;padding:2px 7px">TOP 50</span></div><div class="h">pulled a Mythic · 2h</div></div></div>
+                <div class="body"><p>Genesis box delivered. 0.8% pull and it hit on box #3 😤 Vaulted in Tokyo. Who wants to wager for it?</p><div class="showcase" data-cards="post1" data-n="3"></div></div>
+                <div class="acts"><span class="a">🔥 <b>1.2k</b></span><span class="a">💬 184</span><span class="a">⚔ Challenge</span><span class="a">↗ Share</span></div>
+              </div>
+              <div class="panel post">
+                <div class="head"><div class="av" style="background:var(--grad-hot)"></div><div><div class="nm">cardwitch</div><div class="h">listed 4 cards · 5h</div></div></div>
+                <div class="body"><p>Spring cleaning the binder. Everything priced at floor, grab fast 👇</p><div class="showcase" data-cards="post2" data-n="4"></div></div>
+                <div class="acts"><span class="a">🔥 421</span><span class="a">💬 33</span><span class="a">⚔ Challenge</span><span class="a">↗ Share</span></div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="panel">
+                <h3 style="font-size:16px;margin-bottom:12px">⚔ Open Wagers</h3>
+                <div class="bet-row" style="margin-bottom:10px"><div class="av" style="width:30px;height:30px;border-radius:99px;background:var(--grad-cyan)"></div><div class="small"><b>Coin-flip duel</b><div class="xs muted">Stake: Epic vs Epic</div></div><span class="od pos">2.0×</span></div>
+                <div class="bet-row" style="margin-bottom:10px"><div class="av" style="width:30px;height:30px;border-radius:99px;background:var(--grad-hot)"></div><div class="small"><b>Best-pull battle</b><div class="xs muted">12 players · pot 8 cards</div></div><span class="od">12×</span></div>
+                <button class="btn btn--sm btn--block" data-go="bet">Enter the arena →</button>
+              </div>
+              <div class="panel">
+                <h3 style="font-size:16px;margin-bottom:10px">🏆 Climbing today</h3>
+                <div class="feed-item" style="padding:9px 0"><div class="ft small"><b>@neo_kai</b> +3 ranks</div><span class="val pos">#48</span></div>
+                <div class="feed-item" style="padding:9px 0"><div class="ft small"><b>@slabqueen</b> +7 ranks</div><span class="val pos">#91</span></div>
+                <button class="btn btn--sm btn--block mt" data-go="leaders">Full leaderboard →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div data-tabbar="community"></div>
+      </div>
+    </section>
+
+    <!-- ============ 12 BET / WAGER ============ -->
+    <section class="screen" id="s-bet">
+      <div class="app">
+        <div data-appbar="community"></div>
+        <div class="pad">
+          <div style="max-width:820px;margin:0 auto">
+            <div class="between" style="margin-bottom:16px"><h1 style="font-size:26px">⚔ Card Wager Arena</h1><span class="chip chip--live"><span class="dot"></span> Settling on-chain</span></div>
+            <div class="versus">
+              <div class="vs-side me">
+                <div class="who"><div class="av" style="background:var(--grad-cyan)"></div><b>You</b></div>
+                <div class="stake" data-cards="betme" data-n="2"></div>
+                <div class="small muted mt">Stake value · <b class="mono">$2,140</b></div>
+              </div>
+              <div class="vs-badge">VS</div>
+              <div class="vs-side them">
+                <div class="who"><div class="av" style="background:var(--grad-hot)"></div><b>RyuMaster</b></div>
+                <div class="stake" data-cards="betthem" data-n="2"></div>
+                <div class="small muted mt">Stake value · <b class="mono">$2,080</b></div>
+              </div>
+            </div>
+            <div class="pot">
+              <div class="small muted up">Total Pot</div>
+              <b>$4,220</b>
+              <div class="small muted">Winner takes all · 5% house rake · escrowed in vault smart contract</div>
+            </div>
+            <div class="grid-3 mt">
+              <div class="panel" style="text-align:center"><div class="muted xs up">Mode</div><div style="font-weight:700;font-family:var(--f-display)">🎲 VRF Coin-flip</div></div>
+              <div class="panel" style="text-align:center"><div class="muted xs up">Your odds</div><div style="font-weight:700;color:var(--lime);font-family:var(--f-display)">50.7%</div></div>
+              <div class="panel" style="text-align:center"><div class="muted xs up">Settles in</div><div style="font-weight:700;font-family:var(--f-display)">00:14</div></div>
+            </div>
+            <button class="btn btn--hot btn--lg btn--block mt2" data-toast="Wager accepted — escrow locked, awaiting VRF">🔒 Lock Wager & Flip</button>
+            <p class="xs muted mt" style="text-align:center">Both stakes move to a non-custodial escrow. Chainlink VRF picks the winner. Loser's cards transfer instantly.</p>
+          </div>
+        </div>
+        <div data-tabbar="community"></div>
+      </div>
+    </section>
+
+    <!-- ============ 13 LEADERBOARDS ============ -->
+    <section class="screen" id="s-leaders">
+      <div class="app">
+        <div data-appbar="leaders"></div>
+        <div class="pad">
+          <div class="between" style="margin-bottom:16px"><h1 style="font-size:28px">Leaderboards</h1>
+            <div class="center"><button class="fbtn on">💰 Most Valuable</button><button class="fbtn">▦ Most Cards</button><button class="fbtn">✦ Rarest</button><button class="fbtn">⚔ Top Wagerer</button></div></div>
+          <div class="lb-podium">
+            <div class="podium p2"><div class="rk">#2</div><div class="av"></div><div style="font-weight:700">@slabqueen</div><div class="mono small pos">$284k</div></div>
+            <div class="podium p1"><div class="rk">#1</div><div class="av"></div><div style="font-weight:700">@RyuMaster</div><div class="mono small" style="color:var(--gold)">$512k</div><div class="badge"><span class="chip chip--mythic" style="font-size:9px;margin-top:6px">WHALE</span></div></div>
+            <div class="podium p3"><div class="rk">#3</div><div class="av"></div><div style="font-weight:700">@neo_kai</div><div class="mono small pos">$201k</div></div>
+          </div>
+          <div class="panel" style="padding:0">
+            <div class="lb-row" style="border-bottom:1px solid var(--line-strong);color:var(--ink-mut);font-size:11px;text-transform:uppercase;letter-spacing:.06em"><span class="rank">#</span><span>Collector</span><span>Top card</span><span style="text-align:right">Value</span></div>
+            <div id="lbList"></div>
+            <div class="lb-row me"><span class="rank">212</span><div class="who"><div class="av"></div><div><b>You (Kaito)</b><div class="xs muted">▲ 38 today</div></div></div><span class="badge"><span class="chip chip--epic" style="font-size:9px">Charizard</span></span><span class="metric pos">$18.4k</span></div>
+          </div>
+        </div>
+        <div data-tabbar="leaders"></div>
+      </div>
+    </section>
+
+    <!-- ============ 14 PROFILE ============ -->
+    <section class="screen" id="s-profile">
+      <div class="app">
+        <div data-appbar="community"></div>
+        <div class="pad col">
+          <div class="profile-hero">
+            <div class="pf">
+              <div class="big-av"></div>
+              <div style="flex:1">
+                <div class="center"><h1 style="font-size:28px">RyuMaster</h1><span class="chip chip--mythic">WHALE · TOP 1</span></div>
+                <div class="muted small mono">vault.rip/ryumaster · joined 2024</div>
+                <div class="badges">
+                  <span class="badge-pill">🐉 Dragon Lord</span><span class="badge-pill">🔥 50 mythic pulls</span><span class="badge-pill">⚔ 38–4 wager record</span><span class="badge-pill">🏆 #1 Most Valuable</span>
+                </div>
+              </div>
+              <div style="text-align:right"><button class="btn btn--hot">+ Follow</button><div class="center" style="justify-content:flex-end;margin-top:8px"><button class="btn btn--sm btn--ghost" data-go="bet">⚔ Challenge</button></div></div>
+            </div>
+          </div>
+          <div class="grid-4">
+            <div class="stat"><div class="k">Collection Value</div><div class="v mono">$512k</div></div>
+            <div class="stat"><div class="k">Cards</div><div class="v mono">1,284</div></div>
+            <div class="stat"><div class="k">Followers</div><div class="v mono">24.1k</div></div>
+            <div class="stat"><div class="k">Wager W/L</div><div class="v mono">38/4</div></div>
+          </div>
+          <div class="section-h"><h2>Showcase · Grails</h2><span class="chip chip--ghost" style="margin-left:auto">pinned by owner</span></div>
+          <div class="cardgrid" data-cards="profile" data-n="5"></div>
+        </div>
+        <div data-tabbar="community"></div>
+      </div>
+    </section>
+
+    <!-- ============ 15 WALLET ============ -->
+    <section class="screen" id="s-wallet">
+      <div class="app">
+        <div data-appbar="wallet"></div>
+        <div class="pad col">
+          <h1 style="font-size:28px">Wallet</h1>
+          <div class="balance-hero">
+            <div class="small muted up">Unified USDT Balance</div>
+            <div class="amt mono">$2,310.00</div>
+            <div class="small muted">chain-abstracted · auto-routed</div>
+            <div class="center" style="justify-content:center;margin-top:16px"><button class="btn btn--cyan">↓ Deposit</button><button class="btn btn--ghost">↑ Withdraw</button><button class="btn btn--ghost">⇄ Swap</button></div>
+          </div>
+          <div>
+            <div class="small muted up" style="margin-bottom:10px">Balance routed across</div>
+            <div class="chainrow">
+              <div class="chain-chip on"><span class="ci" style="background:#8247e5">P</span> Polygon · 1,420 ₮</div>
+              <div class="chain-chip"><span class="ci" style="background:#0052ff">B</span> Base · 690 ₮</div>
+              <div class="chain-chip"><span class="ci" style="background:#14f195;color:#000">S</span> Solana · 200 ₮</div>
+            </div>
+          </div>
+          <div class="panel" style="display:flex;gap:12px;align-items:center">
+            <div style="font-size:22px">⛽</div><div class="small"><b>Gas is sponsored.</b> <span class="muted">Every trade, pull and redemption uses our ERC-4337 paymaster — you never hold a native gas token.</span></div>
+          </div>
+          <div class="panel" style="padding:6px 18px">
+            <div class="tx"><div class="ti">🎁</div><div><div style="font-weight:600">Opened Crimson Genesis box</div><div class="xs muted mono">2h ago · Polygon</div></div><span class="amt neg">−120.00 ₮</span></div>
+            <div class="tx"><div class="ti">⇅</div><div><div style="font-weight:600">Sold · Gyarados #88</div><div class="xs muted mono">6h ago · Base</div></div><span class="amt pos">+412.00 ₮</span></div>
+            <div class="tx"><div class="ti">⚔</div><div><div style="font-weight:600">Won wager vs @neo_kai</div><div class="xs muted mono">1d ago</div></div><span class="amt pos">+1 Epic card</span></div>
+            <div class="tx"><div class="ti">↓</div><div><div style="font-weight:600">Deposit USDT</div><div class="xs muted mono">2d ago</div></div><span class="amt pos">+1,000.00 ₮</span></div>
+          </div>
+        </div>
+        <div data-tabbar="wallet"></div>
+      </div>
+    </section>
+
+    <!-- ============ 16 ADMIN ============ -->
+    <section class="screen" id="s-admin">
+      <div class="app">
+        <div data-appbar="admin"></div>
+        <div class="pad">
+          <div class="between" style="margin-bottom:16px"><div><div class="muted small up">Operator console</div><h1 style="font-size:26px">Random Box Builder</h1></div><span class="chip chip--ghost">⛓ Deploys VRF config</span></div>
+          <div class="admin-shell">
+            <div class="col">
+              <div class="panel">
+                <h3 style="font-size:15px;margin-bottom:14px">Box configuration</h3>
+                <div class="grid-2">
+                  <div class="field"><label>Box name</label><input class="input" value="Crimson Dragon · Genesis"></div>
+                  <div class="field"><label>Price (USDT)</label><input class="input" value="120.00"></div>
+                  <div class="field"><label>Supply (sealed)</label><input class="input" value="1000"></div>
+                  <div class="field"><label>Cards per box</label><input class="input" value="1"></div>
+                </div>
+              </div>
+              <div class="panel">
+                <div class="between" style="margin-bottom:12px"><h3 style="font-size:15px">Card set & weighted odds</h3><button class="btn btn--sm">+ Add card</button></div>
+                <div class="slot"><div class="mini" style="background:#160f28 url('assets/cards/pk-charizard.png') center/cover"></div><div class="small"><b>Charizard</b><div class="xs" style="color:var(--r-mythic)">Mythic</div></div><input class="input rngn" value="0.8%"></div>
+                <div class="slot"><div class="mini" style="background:#160f28 url('assets/cards/pk-blastoise.png') center/cover"></div><div class="small"><b>Blastoise</b><div class="xs" style="color:var(--r-legendary)">Legendary</div></div><input class="input rngn" value="4.2%"></div>
+                <div class="slot"><div class="mini" style="background:#160f28 url('assets/cards/pk-mewtwo.png') center/cover"></div><div class="small"><b>Mewtwo</b><div class="xs" style="color:var(--r-epic)">Epic</div></div><input class="input rngn" value="15%"></div>
+                <div class="slot"><div class="mini" style="background:#160f28 url('assets/cards/pk-zapdos.png') center/cover"></div><div class="small"><b>Zapdos</b><div class="xs" style="color:var(--r-rare)">Rare</div></div><input class="input rngn" value="30%"></div>
+                <div class="slot"><div class="mini" style="background:linear-gradient(135deg,#8b93a7,#3a3f4a)"></div><div class="small"><b>Base Set commons (24)</b><div class="xs muted">Common</div></div><input class="input rngn" value="50%"></div>
+                <div class="between mt"><span class="small muted">Σ Odds must equal 100%</span><span class="chip chip--live"><span class="dot"></span> 100.0% valid</span></div>
+              </div>
+            </div>
+            <div class="preview-box col">
+              <div class="panel">
+                <h3 style="font-size:14px;margin-bottom:10px">Live preview</h3>
+                <div class="box-card">
+                  <div class="top"><div class="box-obj"><div class="face"><span class="em">🐉</span></div></div></div>
+                  <div class="body"><h3>Crimson Dragon · Genesis</h3><div class="between mt"><span class="mono" style="font-weight:700">120 ₮</span><span class="chip chip--ghost">1000 left</span></div></div>
+                </div>
+              </div>
+              <div class="panel small">
+                <div class="spec"><span class="k">Expected value</span><span class="mono pos">$104.20</span></div>
+                <div class="spec"><span class="k">House margin</span><span class="mono">13.2%</span></div>
+                <div class="spec"><span class="k">VRF subscription</span><span class="pos">Funded</span></div>
+              </div>
+              <button class="btn btn--hot btn--block" data-toast="Box published on-chain & live in store">🚀 Publish Box</button>
+              <button class="btn btn--ghost btn--block">Save draft</button>
+            </div>
+          </div>
+        </div>
+        <div data-tabbar="admin"></div>
+      </div>
+    </section>
+
+   </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+<script src="js/app.js"></script>
+</body>
+</html>

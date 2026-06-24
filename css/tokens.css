@@ -1,0 +1,80 @@
+/* ============================================================
+   RIPVAULT — Design System Tokens
+   Concept: "Neon Arcade Vault"
+   ============================================================ */
+
+:root {
+  /* ---- Core surfaces (deep void purple-black) ---- */
+  --void:        #07040f;
+  --bg:          #0b0716;
+  --bg-2:        #110b20;
+  --surface:     #160f28;
+  --surface-2:   #1d1535;
+  --surface-3:   #261b45;
+  --line:        rgba(168, 140, 255, 0.14);
+  --line-strong: rgba(168, 140, 255, 0.30);
+
+  /* ---- Ink ---- */
+  --ink:      #f5f1ff;
+  --ink-soft: #c7bdec;
+  --ink-mut:  #8f84b8;
+  --ink-dim:  #645a86;
+
+  /* ---- Brand / neon accents ---- */
+  --hot:        #ff2e88;   /* arcade hot pink — primary */
+  --hot-2:      #ff5fa8;
+  --cyan:       #25e7ff;   /* electric cyan — secondary */
+  --cyan-2:     #6ff0ff;
+  --lime:       #c4ff3d;   /* acid lime — "hit" / success */
+  --gold:       #ffc24a;   /* legendary gold */
+  --violet:     #a06bff;   /* epic violet */
+  --danger:     #ff4d5e;
+
+  /* ---- Rarity scale ---- */
+  --r-common:    #8b93a7;
+  --r-uncommon:  #4ade80;
+  --r-rare:      #25e7ff;
+  --r-epic:      #b06bff;
+  --r-legendary: #ffb02e;
+  --r-mythic:    #ff2e88;   /* secret/holo — animated rainbow handled in app.css */
+
+  /* ---- Holographic gradients ---- */
+  --holo: linear-gradient(115deg,
+      #ff2e88 0%, #a06bff 22%, #25e7ff 44%,
+      #c4ff3d 64%, #ffc24a 82%, #ff2e88 100%);
+  --holo-soft: linear-gradient(115deg,
+      rgba(255,46,136,.85), rgba(160,107,255,.85),
+      rgba(37,231,255,.85), rgba(196,255,61,.85), rgba(255,194,74,.85));
+  --grad-hot:  linear-gradient(135deg, #ff2e88, #ff7a3d);
+  --grad-cyan: linear-gradient(135deg, #25e7ff, #6f6bff);
+  --grad-dark: linear-gradient(180deg, var(--surface-2), var(--surface));
+
+  /* ---- Glows / shadows ---- */
+  --glow-hot:  0 0 0 1px rgba(255,46,136,.5), 0 0 26px -4px rgba(255,46,136,.65);
+  --glow-cyan: 0 0 0 1px rgba(37,231,255,.5), 0 0 26px -4px rgba(37,231,255,.6);
+  --glow-gold: 0 0 0 1px rgba(255,176,46,.55), 0 0 30px -4px rgba(255,176,46,.6);
+  --shadow-1:  0 2px 8px rgba(0,0,0,.4);
+  --shadow-2:  0 10px 30px -8px rgba(0,0,0,.6);
+  --shadow-card: 0 18px 40px -12px rgba(0,0,0,.75);
+
+  /* ---- Typography ---- */
+  --f-display: "Chakra Petch", "Bai Jamjuree", system-ui, sans-serif;
+  --f-body:    "Hanken Grotesk", system-ui, -apple-system, sans-serif;
+  --f-mono:    "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  /* ---- Radii ---- */
+  --r-xs: 6px;
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-xl: 28px;
+  --r-pill: 999px;
+
+  /* ---- Spacing ---- */
+  --s1: 4px;  --s2: 8px;  --s3: 12px; --s4: 16px;
+  --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px;
+
+  /* ---- Motion ---- */
+  --ease: cubic-bezier(.22,.61,.36,1);
+  --ease-bounce: cubic-bezier(.34,1.56,.64,1);
+}

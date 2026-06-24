@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RIPVAULT — Random Box · 5 Concept Studies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   TOKENS (subset of RIPVAULT "Neon Arcade Vault" system)
+   ============================================================ */
+:root{
+  --void:#07040f; --bg:#0b0716; --bg-2:#110b20;
+  --surface:#160f28; --surface-2:#1d1535; --surface-3:#261b45;
+  --line:rgba(168,140,255,.14); --line-strong:rgba(168,140,255,.30);
+  --ink:#f5f1ff; --ink-soft:#c7bdec; --ink-mut:#8f84b8; --ink-dim:#645a86;
+  --hot:#ff2e88; --hot-2:#ff5fa8; --cyan:#25e7ff; --cyan-2:#6ff0ff;
+  --lime:#c4ff3d; --gold:#ffc24a; --violet:#a06bff; --danger:#ff4d5e;
+  --r-common:#8b93a7; --r-rare:#25e7ff; --r-epic:#b06bff; --r-legendary:#ffb02e; --r-mythic:#ff2e88;
+  --holo:linear-gradient(115deg,#ff2e88 0%,#a06bff 22%,#25e7ff 44%,#c4ff3d 64%,#ffc24a 82%,#ff2e88 100%);
+  --grad-hot:linear-gradient(135deg,#ff2e88,#ff7a3d);
+  --grad-cyan:linear-gradient(135deg,#25e7ff,#6f6bff);
+  --glow-hot:0 0 0 1px rgba(255,46,136,.5),0 0 26px -4px rgba(255,46,136,.65);
+  --glow-cyan:0 0 0 1px rgba(37,231,255,.5),0 0 26px -4px rgba(37,231,255,.6);
+  --glow-gold:0 0 0 1px rgba(255,176,46,.55),0 0 30px -4px rgba(255,176,46,.6);
+  --shadow-2:0 10px 30px -8px rgba(0,0,0,.6);
+  --shadow-card:0 18px 40px -12px rgba(0,0,0,.75);
+  --f-display:"Chakra Petch",system-ui,sans-serif;
+  --f-body:"Hanken Grotesk",system-ui,-apple-system,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,monospace;
+  --r-sm:10px; --r-md:14px; --r-lg:20px; --r-xl:28px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --ease-bounce:cubic-bezier(.34,1.56,.64,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:var(--f-body); color:var(--ink); -webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(900px 600px at 18% -8%, rgba(255,46,136,.10), transparent 60%),
+    radial-gradient(820px 620px at 95% 8%, rgba(37,231,255,.10), transparent 60%),
+    radial-gradient(900px 700px at 50% 120%, rgba(160,107,255,.10), transparent 55%),
+    var(--bg);
+  min-height:100%;
+}
+button{font-family:inherit;cursor:pointer;color:inherit;border:none;background:none}
+a{color:inherit;text-decoration:none}
+
+/* ---- shared components ---- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:11px;font-weight:700;font-size:14px;background:var(--surface-2);border:1px solid var(--line-strong);color:var(--ink);transition:.18s var(--ease);white-space:nowrap;font-family:var(--f-display)}
+.btn:hover{transform:translateY(-1px)}
+.btn--hot{background:var(--grad-hot);border-color:transparent;color:#fff;box-shadow:var(--glow-hot)}
+.btn--cyan{background:var(--grad-cyan);border-color:transparent;color:#06121a;box-shadow:var(--glow-cyan)}
+.btn--lime{background:var(--lime);border-color:transparent;color:#15240a}
+.btn--ghost{background:transparent}
+.btn--lg{padding:16px 28px;font-size:16px}
+.btn--block{width:100%}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border:1px solid;font-family:var(--f-display)}
+.chip--common{color:var(--r-common);border-color:color-mix(in srgb,var(--r-common) 45%,transparent);background:color-mix(in srgb,var(--r-common) 12%,transparent)}
+.chip--rare{color:var(--r-rare);border-color:color-mix(in srgb,var(--r-rare) 50%,transparent);background:color-mix(in srgb,var(--r-rare) 12%,transparent)}
+.chip--epic{color:var(--r-epic);border-color:color-mix(in srgb,var(--r-epic) 50%,transparent);background:color-mix(in srgb,var(--r-epic) 12%,transparent)}
+.chip--legendary{color:var(--r-legendary);border-color:color-mix(in srgb,var(--r-legendary) 55%,transparent);background:color-mix(in srgb,var(--r-legendary) 13%,transparent)}
+.chip--mythic{color:#fff;border-color:transparent;background:var(--holo);background-size:200% 200%;animation:holoShift 4s linear infinite}
+.chip--ghost{color:var(--ink-mut);border-color:var(--line);background:var(--surface)}
+.chip--live{color:var(--lime);border-color:color-mix(in srgb,var(--lime) 40%,transparent);background:color-mix(in srgb,var(--lime) 10%,transparent)}
+.chip--live .dot{width:6px;height:6px;border-radius:99px;background:var(--lime);box-shadow:0 0 8px var(--lime);animation:pulse 1.4s infinite}
+
+/* ---- trading card (revealed prize) ---- */
+.tcard{position:relative;aspect-ratio:63/88;border-radius:14px;background:var(--surface-2);overflow:hidden;border:1px solid var(--line-strong);box-shadow:var(--shadow-card)}
+.tcard__art{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(160deg,var(--surface-3),var(--surface));background-size:cover;background-position:center}
+.tcard__art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:0}
+.tcard__art::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(circle at 50% 22%,rgba(255,255,255,.16),transparent 50%)}
+.tcard__glyph{font-size:72px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.55));transform:translateY(-6px)}
+.tcard__foil{position:absolute;inset:0;z-index:2;mix-blend-mode:color-dodge;pointer-events:none;background:linear-gradient(115deg,transparent 34%,rgba(255,255,255,.45) 46%,rgba(37,231,255,.32) 50%,rgba(255,46,136,.32) 54%,transparent 66%);background-size:300% 300%;opacity:.5;animation:foilSweep 2.8s linear infinite}
+.tcard__top{position:absolute;top:9px;left:9px;right:9px;display:flex;justify-content:space-between;align-items:flex-start;z-index:3}
+.tcard__num{font-family:var(--f-mono);font-size:10px;color:rgba(255,255,255,.7);background:rgba(0,0,0,.4);padding:3px 6px;border-radius:5px;backdrop-filter:blur(3px)}
+.tcard__bot{position:absolute;bottom:0;left:0;right:0;padding:12px 11px 11px;z-index:3;background:linear-gradient(transparent,rgba(7,4,15,.92))}
+.tcard__name{font-family:var(--f-display);font-weight:700;font-size:15px;line-height:1.05}
+.tcard__meta{font-size:11px;color:var(--ink-mut);margin-top:2px;font-family:var(--f-mono)}
+.tcard__price{font-family:var(--f-mono);font-weight:700;font-size:15px;margin-top:8px;display:flex;align-items:center;gap:5px}
+.tcard--rare{border-color:var(--r-rare);box-shadow:var(--shadow-card),0 0 24px -6px var(--r-rare)}
+.tcard--epic{border-color:var(--r-epic);box-shadow:var(--shadow-card),0 0 24px -6px var(--r-epic)}
+.tcard--legendary{border-color:var(--r-legendary);box-shadow:var(--shadow-card),0 0 30px -6px var(--r-legendary)}
+.tcard--mythic{border-color:transparent}
+.tcard--mythic::before{content:"";position:absolute;inset:0;padding:1.5px;border-radius:14px;background:var(--holo);background-size:250% 250%;animation:holoShift 3.5s linear infinite;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;z-index:4;pointer-events:none}
+.tcard--mythic .tcard__art::after{content:"";position:absolute;inset:0;background:var(--holo);background-size:200% 200%;mix-blend-mode:overlay;opacity:.4;animation:holoShift 5s linear infinite}
+
+/* ============================================================
+   LAB SHELL
+   ============================================================ */
+.lab{max-width:1200px;margin:0 auto;padding:30px 24px 70px}
+.lab__head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+.logo{display:inline-flex;align-items:center;gap:9px;font-family:var(--f-display);font-weight:600;font-size:17px;letter-spacing:.04em}
+.logo .mark{width:20px;height:20px;border-radius:6px;background:var(--holo);background-size:200% 200%;animation:holoShift 5s linear infinite;box-shadow:var(--glow-hot)}
+.logo b{font-weight:700}
+.lab__head h1{font-family:var(--f-display);font-size:25px;letter-spacing:-.01em;margin-top:10px}
+.lab__head p{color:var(--ink-mut);font-size:13.5px;max-width:540px;margin-top:6px}
+.tag-ver{font-family:var(--f-mono);font-size:11px;color:var(--ink-dim);border:1px solid var(--line);padding:6px 11px;border-radius:99px}
+
+/* concept tabs */
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:18px}
+.tab{position:relative;text-align:left;padding:13px 14px;border-radius:var(--r-md);border:1px solid var(--line);background:var(--surface);transition:.18s var(--ease);overflow:hidden}
+.tab:hover{border-color:var(--line-strong);transform:translateY(-2px)}
+.tab.on{border-color:transparent;background:linear-gradient(160deg,var(--surface-3),var(--surface));box-shadow:var(--glow-hot)}
+.tab.on::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--holo)}
+.tab .tnum{font-family:var(--f-mono);font-size:11px;color:var(--ink-dim)}
+.tab.on .tnum{color:var(--hot-2)}
+.tab .tname{font-family:var(--f-display);font-weight:700;font-size:15px;margin-top:3px;display:flex;align-items:center;gap:7px}
+.tab .tkind{font-size:11px;color:var(--ink-mut);margin-top:4px;font-family:var(--f-mono)}
+
+/* desc strip */
+.desc{display:flex;gap:14px;align-items:flex-start;padding:13px 16px;border-radius:var(--r-md);border:1px solid var(--line);background:rgba(22,15,40,.5);margin-bottom:20px}
+.desc .dico{font-size:22px;line-height:1}
+.desc .dtxt{font-size:13.5px;color:var(--ink-soft);line-height:1.5}
+.desc .dtxt b{color:var(--ink);font-family:var(--f-display)}
+
+/* stage + phone frame */
+.stage{display:flex;justify-content:center;perspective:1400px}
+.phone{
+  position:relative;width:392px;max-width:100%;border-radius:40px;padding:11px;
+  background:linear-gradient(160deg,#241a3e,#0d0920);
+  border:1px solid var(--line-strong);
+  box-shadow:0 40px 90px -30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.05);
+}
+.phone__screen{position:relative;border-radius:30px;overflow:hidden;background:var(--bg);min-height:712px;display:flex;flex-direction:column;border:1px solid rgba(0,0,0,.6)}
+.notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:120px;height:7px;border-radius:99px;background:rgba(0,0,0,.55);z-index:60}
+.sappbar{display:flex;align-items:center;gap:10px;padding:18px 16px 12px;position:relative;z-index:40}
+.sappbar .bk{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line);font-size:16px}
+.sappbar .ttl{font-family:var(--f-display);font-weight:700;font-size:14px;line-height:1.1}
+.sappbar .sub{font-size:10.5px;color:var(--ink-mut);font-family:var(--f-mono)}
+.sappbar .bal{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-family:var(--f-mono);font-weight:700;font-size:12.5px;padding:7px 11px;border-radius:99px;border:1px solid var(--line-strong);background:var(--surface)}
+.sappbar .bal .u{width:16px;height:16px;border-radius:99px;display:grid;place-items:center;font-size:10px;background:var(--grad-cyan);color:#06121a;font-weight:800}
+
+/* slides */
+.deck{position:relative;flex:1;display:flex}
+.slide{display:none;flex:1;flex-direction:column}
+.slide.on{display:flex}
+
+/* ============================================================
+   OPENER (shared reveal framework)
+   ============================================================ */
+.opener{position:relative;flex:1;display:grid;place-items:center;overflow:hidden;padding:18px;text-align:center}
+.op-fx{position:absolute;inset:0;pointer-events:none;z-index:5}
+.op-fx .rays{position:absolute;inset:-30%;opacity:0;transition:opacity .6s;background:conic-gradient(from 0deg,transparent 0 8deg,rgba(255,46,136,.10) 8deg 16deg,transparent 16deg 24deg,rgba(37,231,255,.09) 24deg 32deg);animation:spin 26s linear infinite}
+.op-fx .flash{position:absolute;inset:0;background:#fff;opacity:0}
+.op-fx .flash.go{animation:flashbang .7s ease-out}
+.op-fx .confetti{position:absolute;inset:0;overflow:hidden}
+.op-fx .confetti i{position:absolute;top:-14px;width:9px;height:13px;border-radius:2px;opacity:0}
+.opener.revealing .rays{opacity:1}
+
+.op-play{position:relative;z-index:10;display:flex;flex-direction:column;align-items:center;gap:18px;width:100%}
+.opener.revealed .op-play{display:none}
+
+.op-reveal{display:none;position:relative;z-index:20;flex-direction:column;align-items:center;gap:14px;width:100%}
+.opener.revealed .op-reveal{display:flex}
+.rarity-banner{font-family:var(--f-display);font-size:30px;letter-spacing:.05em;text-transform:uppercase;line-height:1;
+  background:var(--holo);background-size:200% 200%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:holoShift 3s linear infinite,bannerPop .5s var(--ease-bounce)}
+.reveal-card{width:208px;animation:cardRise .85s var(--ease-bounce) forwards}
+.reveal-info{display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}
+.reveal-info .ri-name{font-family:var(--f-display);font-weight:700;font-size:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
+.reveal-info .ri-meta{font-size:10.5px;color:var(--ink-mut);font-family:var(--f-mono)}
+.reveal-info .ri-price{font-size:12.5px;color:var(--ink-soft);margin-top:2px}
+.reveal-info .ri-price b{font-family:var(--f-mono);color:var(--lime);font-size:15px}
+.reveal-acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:4px}
+.reveal-acts .btn{padding:9px 13px;font-size:12.5px}
+
+/* rarity ambient tint on reveal */
+.opener[data-r]::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .8s}
+.opener.revealed[data-r="rare"]::after{opacity:1;background:radial-gradient(circle at 50% 42%,rgba(37,231,255,.20),transparent 62%)}
+.opener.revealed[data-r="epic"]::after{opacity:1;background:radial-gradient(circle at 50% 42%,rgba(176,107,255,.22),transparent 62%)}
+.opener.revealed[data-r="legendary"]::after{opacity:1;background:radial-gradient(circle at 50% 42%,rgba(255,176,46,.24),transparent 62%)}
+.opener.revealed[data-r="mythic"]::after{opacity:1;background:radial-gradient(circle at 50% 42%,rgba(255,46,136,.26),transparent 62%)}
+
+.box-tag{display:inline-flex}
+.helper{font-size:12px;color:var(--ink-mut)}
+.helper b{color:var(--cyan-2)}
+
+/* ============================================================
+   CONCEPT 1 · TEAR — drag-to-rip foil pack
+   ============================================================ */
+.tear-wrap{display:flex;flex-direction:column;align-items:center;gap:20px;width:100%}
+.pack{position:relative;width:208px;height:296px;touch-action:none;cursor:grab;--tear:0}
+.pack:active{cursor:grabbing}
+.pack__half{position:absolute;inset:0;border-radius:18px;overflow:hidden;will-change:transform;transition:transform .45s var(--ease-bounce)}
+.pack.dragging .pack__half{transition:none}
+.pack__half.t{clip-path:polygon(0 0,100% 0,100% 46%,87.5% 54%,75% 46%,62.5% 54%,50% 46%,37.5% 54%,25% 46%,12.5% 54%,0 46%);transform:translateY(calc(var(--tear)*-46px)) rotate(calc(var(--tear)*-2.5deg))}
+.pack__half.b{clip-path:polygon(0 46%,12.5% 54%,25% 46%,37.5% 54%,50% 46%,62.5% 54%,75% 46%,87.5% 54%,100% 46%,100% 100%,0 100%);transform:translateY(calc(var(--tear)*46px)) rotate(calc(var(--tear)*2.5deg))}
+.pack__skin{position:absolute;inset:0;background:linear-gradient(158deg,#46123f,#180b2e 60%,#0d0720);border:1px solid var(--line-strong);border-radius:18px;display:grid;place-items:center;box-shadow:var(--shadow-card),var(--glow-hot)}
+.pack__skin::before{content:"";position:absolute;inset:0;border-radius:18px;background:var(--holo);background-size:220% 220%;opacity:.30;mix-blend-mode:overlay;animation:holoShift 4s linear infinite}
+.pack__skin::after{content:"";position:absolute;inset:0;border-radius:18px;background:repeating-linear-gradient(115deg,transparent 0 16px,rgba(255,255,255,.05) 16px 18px)}
+.plogo{position:relative;font-family:var(--f-display);font-weight:700;font-size:30px;line-height:.92;letter-spacing:.04em;text-align:center;text-shadow:0 2px 10px rgba(0,0,0,.6);z-index:2}
+.plogo small{display:block;font-size:10px;letter-spacing:.3em;color:var(--cyan-2);margin-top:6px;font-weight:600}
+.pack__seam{position:absolute;left:-4px;right:-4px;top:50%;height:5px;transform:translateY(-50%) scaleX(.6);background:linear-gradient(90deg,transparent,var(--cyan),#fff,var(--hot),transparent);opacity:0;filter:blur(1px);z-index:3;transition:opacity .2s}
+.pack[style*="--tear"] .pack__seam{opacity:calc(var(--tear)*1.4)}
+.pack.shaking{animation:tearShake .12s linear infinite}
+.pack.ripping .pack__half.t{transition:transform .5s var(--ease),opacity .5s;transform:translateY(-150%) rotate(-16deg);opacity:0}
+.pack.ripping .pack__half.b{transition:transform .5s var(--ease),opacity .5s;transform:translateY(150%) rotate(16deg);opacity:0}
+.tear-meter{width:170px;height:7px;border-radius:99px;background:var(--surface-3);overflow:hidden;border:1px solid var(--line)}
+.tear-meter span{display:block;height:100%;width:calc(var(--m,0)*100%);background:var(--holo);background-size:200% 200%;animation:holoShift 3s linear infinite;border-radius:99px;transition:width .1s linear}
+.grip-hint{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--ink-soft);font-family:var(--f-display)}
+.grip-hint .arr{animation:bobDown 1.3s ease-in-out infinite;font-size:15px}
+
+/* ============================================================
+   CONCEPT 2 · VAULT — hold-to-charge neon safe
+   ============================================================ */
+.vault-wrap{display:flex;flex-direction:column;align-items:center;gap:22px;width:100%}
+.vault{position:relative;width:248px;height:248px;will-change:transform}
+.vault__frame{position:absolute;inset:0;border-radius:26px;background:linear-gradient(160deg,#1b1335,#0e0a22);border:1px solid var(--line-strong);box-shadow:inset 0 0 40px rgba(0,0,0,.6),var(--shadow-card);overflow:hidden}
+.vault__interior{position:absolute;inset:14px;border-radius:18px;background:radial-gradient(circle at 50% 50%,#fff,var(--cyan) 30%,var(--hot) 70%,transparent 80%);opacity:0;transform:scale(.4);transition:opacity .1s}
+.vault__leaf{position:absolute;top:14px;bottom:14px;width:calc(50% - 14px);background:linear-gradient(150deg,#241a44,#130d28);border:1px solid var(--line-strong);overflow:hidden;z-index:2;transition:transform .7s var(--ease),opacity .7s}
+.vault__leaf::before{content:"";position:absolute;inset:0;background:var(--holo);background-size:240% 240%;opacity:.10;mix-blend-mode:overlay;animation:holoShift 6s linear infinite}
+.vault__leaf.l{left:14px;border-radius:16px 4px 4px 16px;transform-origin:left center}
+.vault__leaf.r{right:14px;border-radius:4px 16px 16px 4px;transform-origin:right center}
+.vault.open .vault__leaf.l{transform:perspective(700px) rotateY(-112deg);opacity:.2}
+.vault.open .vault__leaf.r{transform:perspective(700px) rotateY(112deg);opacity:.2}
+.vault.open .vault__interior{opacity:1;transform:scale(1.5);transition:opacity .5s,transform .6s var(--ease)}
+.vault__ring{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:5;pointer-events:none}
+.vault__ring circle{fill:none;stroke-linecap:round}
+.vault__ring .trk{stroke:rgba(255,255,255,.08);stroke-width:9}
+.vault__ring .prog{stroke:url(#vgrad);stroke-width:9;stroke-dasharray:534;stroke-dashoffset:534;filter:drop-shadow(0 0 6px rgba(255,46,136,.8))}
+.vault__wheel{position:absolute;top:50%;left:50%;width:104px;height:104px;transform:translate(-50%,-50%) rotate(var(--spin,0deg));z-index:6;border-radius:99px;background:radial-gradient(circle,var(--surface-3),var(--surface));border:2px solid var(--line-strong);display:grid;place-items:center;transition:transform .05s linear}
+.vault.open .vault__wheel{opacity:0;transition:opacity .3s}
+.vault__wheel i{position:absolute;width:6px;height:46px;border-radius:99px;background:linear-gradient(var(--cyan),transparent);left:50%;top:50%;transform-origin:center;margin:-23px 0 0 -3px}
+.vault__wheel i:nth-child(1){transform:rotate(0deg)}
+.vault__wheel i:nth-child(2){transform:rotate(60deg)}
+.vault__wheel i:nth-child(3){transform:rotate(120deg)}
+.vault__hub{position:absolute;width:30px;height:30px;border-radius:99px;background:var(--surface-2);border:1px solid var(--line-strong);display:grid;place-items:center;font-size:14px;z-index:2}
+.bolt{position:absolute;width:11px;height:11px;border-radius:3px;background:var(--gold);box-shadow:0 0 8px var(--gold);z-index:7;transition:transform .25s var(--ease-bounce),opacity .25s}
+.bolt.b1{top:18px;left:18px}.bolt.b2{top:18px;right:18px}.bolt.b3{bottom:18px;left:18px}.bolt.b4{bottom:18px;right:18px}
+.bolt.out.b1{transform:translate(-9px,-9px)}.bolt.out.b2{transform:translate(9px,-9px)}
+.bolt.out.b3{transform:translate(-9px,9px)}.bolt.out.b4{transform:translate(9px,9px)}
+.charge-read{font-family:var(--f-mono);font-size:13px;color:var(--ink-mut)}
+.charge-read b{color:var(--cyan-2);font-size:18px}
+.hold-btn{position:relative;overflow:hidden;user-select:none;padding:15px 30px;border-radius:14px;font-family:var(--f-display);font-weight:700;font-size:15px;letter-spacing:.04em;background:var(--surface-2);border:1px solid var(--line-strong);color:var(--ink);touch-action:none;transition:.15s}
+.hold-btn .fillbar{position:absolute;inset:0;background:var(--grad-hot);width:var(--c,0%);opacity:.85;z-index:0;transition:width .05s linear}
+.hold-btn span{position:relative;z-index:1}
+.hold-btn.holding{box-shadow:var(--glow-hot);transform:scale(.97)}
+
+/* ============================================================
+   CONCEPT 3 · CAPSULE — gachapon crank machine
+   ============================================================ */
+.gacha-wrap{display:flex;flex-direction:column;align-items:center;gap:18px}
+.machine{position:relative;width:218px}
+.dome{position:relative;height:158px;border-radius:50% 50% 14px 14px;background:radial-gradient(circle at 38% 30%,rgba(255,255,255,.18),rgba(37,231,255,.05) 45%,rgba(13,7,32,.25));border:2px solid var(--line-strong);box-shadow:inset 0 0 30px rgba(37,231,255,.15);overflow:hidden}
+.dome.jostle .cap{animation:capJostle .5s ease-in-out}
+.cap{position:absolute;width:34px;height:34px;border-radius:99px;overflow:hidden;box-shadow:0 4px 8px rgba(0,0,0,.4)}
+.cap::before{content:"";position:absolute;top:0;left:0;right:0;height:50%;background:var(--cc,#ff2e88)}
+.cap::after{content:"";position:absolute;bottom:0;left:0;right:0;height:50%;background:rgba(255,255,255,.78)}
+.machine__body{position:relative;margin-top:-6px;height:120px;border-radius:14px;background:linear-gradient(160deg,#46123f,#1a0b30);border:1px solid var(--line-strong);box-shadow:var(--shadow-card)}
+.machine__body::before{content:"RIPVAULT";position:absolute;top:13px;left:0;right:0;text-align:center;font-family:var(--f-display);font-weight:700;font-size:13px;letter-spacing:.18em;color:var(--cyan-2)}
+.chute{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:74px;height:42px;border-radius:10px;background:rgba(0,0,0,.45);border:1px solid var(--line);box-shadow:inset 0 0 14px rgba(0,0,0,.7);overflow:hidden;display:grid;place-items:center}
+.chute .ch-label{font-size:9px;color:var(--ink-dim);font-family:var(--f-mono);letter-spacing:.1em}
+.knob{position:absolute;right:-6px;top:46px;width:54px;height:54px;border-radius:99px;background:radial-gradient(circle at 38% 34%,var(--surface-3),var(--surface));border:2px solid var(--line-strong);display:grid;place-items:center;font-size:20px;color:var(--cyan-2);box-shadow:0 6px 14px rgba(0,0,0,.5);transition:transform .7s var(--ease-bounce);z-index:4;cursor:pointer}
+.knob:hover{border-color:var(--cyan)}
+.knob::after{content:"";position:absolute;width:5px;height:18px;background:var(--cyan-2);border-radius:99px;top:5px;box-shadow:0 0 8px var(--cyan)}
+.dropcap{position:absolute;left:50%;top:6px;width:42px;height:42px;margin-left:-21px;border-radius:99px;overflow:hidden;z-index:5;opacity:0;box-shadow:0 6px 12px rgba(0,0,0,.5)}
+.dropcap .ch{position:absolute;left:0;right:0;height:50%;transition:transform .45s var(--ease)}
+.dropcap .ch.top{top:0;background:var(--cc,#ff2e88);border-radius:99px 99px 6px 6px}
+.dropcap .ch.bot{bottom:0;background:rgba(255,255,255,.82);border-radius:6px 6px 99px 99px}
+.dropcap.falling{animation:capFall 1.15s var(--ease) forwards}
+.dropcap.cracking .ch.top{transform:translateY(-58px) rotate(-22deg)}
+.dropcap.cracking .ch.bot{transform:translateY(58px) rotate(22deg)}
+.crank-hint{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--ink-soft);font-family:var(--f-display)}
+.crank-hint .sw{animation:wig 1.2s ease-in-out infinite;font-size:15px}
+
+/* ============================================================
+   CONCEPT 4 · SPIN — case-opening roulette reel
+   ============================================================ */
+.spin-wrap{display:flex;flex-direction:column;align-items:center;gap:18px;width:100%}
+.reel{position:relative;width:100%;height:176px;border-radius:var(--r-md);overflow:hidden;border:1px solid var(--line-strong);background:linear-gradient(180deg,#120c24,#0c0820);box-shadow:inset 0 0 30px rgba(0,0,0,.6)}
+.reel__track{position:absolute;top:50%;left:0;display:flex;gap:12px;padding:0 6px;transform:translateY(-50%) translateX(0);will-change:transform}
+.mcard{position:relative;flex:0 0 auto;width:108px;height:150px;border-radius:11px;overflow:hidden;border:1.5px solid var(--mc,var(--line-strong));background:var(--surface-2);box-shadow:0 6px 14px rgba(0,0,0,.4)}
+.mcard .mart{position:absolute;inset:0;display:grid;place-items:center;font-size:48px;background:linear-gradient(160deg,var(--surface-3),var(--surface))}
+.mcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.mcard .mr{position:absolute;left:6px;bottom:6px;z-index:2;font-family:var(--f-display);font-size:9px;text-transform:uppercase;letter-spacing:.05em;padding:2px 6px;border-radius:5px;background:rgba(0,0,0,.6);color:var(--mc,#fff)}
+.mcard.win{animation:winPulse 1s ease-in-out infinite}
+.reel__marker{position:absolute;top:0;bottom:0;left:50%;width:2px;transform:translateX(-50%);background:linear-gradient(var(--lime),var(--cyan));z-index:8;box-shadow:0 0 12px var(--cyan)}
+.reel__marker::before,.reel__marker::after{content:"";position:absolute;left:50%;transform:translateX(-50%);border:7px solid transparent;transition:border-color .1s}
+.reel__marker::before{top:-1px;border-top-color:var(--lime);border-top-width:9px}
+.reel__marker::after{bottom:-1px;border-bottom-color:var(--lime);border-bottom-width:9px}
+.reel__fade{position:absolute;top:0;bottom:0;width:64px;z-index:6;pointer-events:none}
+.reel__fade.l{left:0;background:linear-gradient(90deg,#0c0820,transparent)}
+.reel__fade.r{right:0;background:linear-gradient(270deg,#0c0820,transparent)}
+.reel.spinning .reel__track{filter:blur(.4px)}
+.spin-cta{width:200px}
+
+/* ============================================================
+   CONCEPT 5 · SUMMON — channel a ritual circle
+   ============================================================ */
+.summon-wrap{display:flex;flex-direction:column;align-items:center;gap:20px}
+.summon{position:relative;width:262px;height:262px;touch-action:manipulation;cursor:pointer;display:grid;place-items:center}
+.ring-r{position:absolute;border-radius:99px;border:1px solid;pointer-events:none}
+.ring-r.r1{inset:8px;border-color:rgba(37,231,255,.35);border-style:dashed;animation:spin 18s linear infinite}
+.ring-r.r2{inset:40px;border-color:rgba(255,46,136,.35);animation:spin 12s linear reverse infinite}
+.ring-r.r3{inset:74px;border-color:rgba(196,255,61,.30);border-style:dotted;animation:spin 9s linear infinite}
+.summon.charging .ring-r{filter:drop-shadow(0 0 6px currentColor)}
+.runes{position:absolute;inset:0;animation:spin 30s linear infinite}
+.runes b{position:absolute;left:50%;top:50%;font-family:var(--f-display);font-size:14px;color:var(--ink-mut);transform-origin:0 0}
+.constel{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:visible}
+.constel line{stroke:var(--cyan);stroke-width:1.5;opacity:.7;filter:drop-shadow(0 0 4px var(--cyan))}
+.constel circle{fill:var(--cyan);filter:drop-shadow(0 0 5px var(--cyan))}
+.core{position:relative;z-index:4;width:74px;height:74px;border-radius:99px;display:grid;place-items:center;font-size:30px;color:#fff;background:radial-gradient(circle,rgba(255,255,255,.25),rgba(37,231,255,.12) 60%,transparent);box-shadow:0 0 24px rgba(37,231,255,.4);transition:transform .15s var(--ease-bounce)}
+.core.knock{animation:coreKnock .3s var(--ease-bounce)}
+.summon.summoned .core{animation:corePop .6s var(--ease) forwards}
+.summon-particles{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:visible}
+.summon-particles i{position:absolute;width:7px;height:7px;border-radius:99px;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.chargemeter{position:relative;width:200px;height:8px;border-radius:99px;background:var(--surface-3);overflow:hidden;border:1px solid var(--line)}
+.chargemeter span{position:absolute;inset:0;width:var(--c,0%);border-radius:99px;background:var(--holo);background-size:200% 200%;animation:holoShift 3s linear infinite;transition:width .25s var(--ease)}
+.summon-portal{position:absolute;inset:0;border-radius:99px;z-index:1;opacity:0;transform:scale(.3);background:radial-gradient(circle,#fff,var(--cyan) 24%,var(--hot) 55%,transparent 72%)}
+.summon.summoned .summon-portal{animation:portalBloom 1s var(--ease) forwards}
+.tap-hint{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--ink-soft);font-family:var(--f-display)}
+.tap-hint .tp{animation:tapPulse 1s ease-in-out infinite}
+
+/* ============================================================
+   KEYFRAMES
+   ============================================================ */
+@keyframes holoShift{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+@keyframes foilSweep{0%{background-position:0% 0%}100%{background-position:300% 0%}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes flashbang{0%{opacity:0}12%{opacity:.92}100%{opacity:0}}
+@keyframes confettiFall{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(720px) rotate(560deg);opacity:0}}
+@keyframes cardRise{0%{transform:translateY(50px) scale(.7) rotateY(180deg);opacity:0}100%{transform:none;opacity:1}}
+@keyframes bannerPop{0%{transform:scale(.5);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes bobDown{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+@keyframes tearShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+@keyframes tapPulse{0%,100%{transform:scale(1);opacity:.8}50%{transform:scale(1.25);opacity:1}}
+@keyframes wig{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}}
+@keyframes capJostle{0%,100%{transform:translateY(0)}30%{transform:translateY(-8px) rotate(-10deg)}60%{transform:translateY(4px) rotate(8deg)}}
+@keyframes capFall{0%{opacity:1;top:6px}55%{top:150px}70%{top:128px}85%{top:150px}100%{opacity:1;top:144px}}
+@keyframes winPulse{0%,100%{box-shadow:0 0 0 0 var(--mc),0 6px 14px rgba(0,0,0,.4)}50%{box-shadow:0 0 22px 2px var(--mc),0 6px 14px rgba(0,0,0,.4)}}
+@keyframes coreKnock{0%{transform:scale(1)}40%{transform:scale(1.22)}100%{transform:scale(1)}}
+@keyframes corePop{0%{transform:scale(1);opacity:1}40%{transform:scale(1.5)}100%{transform:scale(3.4);opacity:0}}
+@keyframes portalBloom{0%{opacity:0;transform:scale(.3)}45%{opacity:.95}100%{opacity:0;transform:scale(2.4)}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;animation-iteration-count:1!important}}
+
+/* responsive */
+@media (max-width:680px){
+  .tabs{grid-template-columns:repeat(2,1fr)}
+  .lab__head h1{font-size:21px}
+  .phone{width:100%;border-radius:30px;padding:8px}
+  .phone__screen{border-radius:24px;min-height:660px}
+}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,90px);background:var(--surface-3);border:1px solid var(--line-strong);color:var(--ink);padding:13px 20px;border-radius:12px;font-size:13.5px;font-weight:600;box-shadow:var(--shadow-2),var(--glow-cyan);z-index:9999;opacity:0;transition:.35s var(--ease-bounce);display:flex;align-items:center;gap:9px}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.toast::before{content:"✓";color:var(--lime);font-weight:800}
+</style>
+</head>
+<body>
+<div class="lab">
+  <!-- header -->
+  <div class="lab__head">
+    <div>
+      <div class="logo"><span class="mark"></span> RIP<b>VAULT</b></div>
+      <h1>Random Box — 5 Concept Studies</h1>
+      <p>One pull, five ways to feel it. Each tab is a fully interactive opening flow with its own concept, interaction model, reaction and motion language. Mobile-first “Neon Arcade Vault” system.</p>
+    </div>
+    <div class="tag-ver">v1.0 · gacha FX lab · ← → to switch</div>
+  </div>
+
+  <!-- concept tabs -->
+  <div class="tabs" id="tabs">
+    <button class="tab on" data-c="tear"><div class="tnum">01</div><div class="tname">🪓 Foil Rip</div><div class="tkind">drag · tactile tear</div></button>
+    <button class="tab" data-c="vault"><div class="tnum">02</div><div class="tname">🛡 Vault Charge</div><div class="tkind">press & hold</div></button>
+    <button class="tab" data-c="capsule"><div class="tnum">03</div><div class="tname">🎰 Gacha Crank</div><div class="tkind">crank · drop · crack</div></button>
+    <button class="tab" data-c="spin"><div class="tnum">04</div><div class="tname">🎞 Case Reel</div><div class="tkind">tap → spin & decel</div></button>
+    <button class="tab" data-c="summon"><div class="tnum">05</div><div class="tname">✦ Summon Ritual</div><div class="tkind">tap to channel</div></button>
+  </div>
+
+  <!-- concept description -->
+  <div class="desc" id="desc"><div class="dico">🪓</div><div class="dtxt"></div></div>
+
+  <!-- stage / phone -->
+  <div class="stage">
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="phone__screen">
+        <div class="sappbar">
+          <div class="bk">‹</div>
+          <div>
+            <div class="ttl">Crimson Dragon · Genesis</div>
+            <div class="sub">⛓ Chainlink VRF · provably fair</div>
+          </div>
+          <div class="bal"><span class="u">₮</span> 2,310</div>
+        </div>
+
+        <div class="deck" id="deck">
+          <!-- 01 TEAR -->
+          <div class="slide on" data-c="tear">
+            <div class="opener" data-opener>
+              <div class="op-play">
+                <span class="chip chip--mythic box-tag">120 ₮ · 1 pull</span>
+                <div class="tear-wrap">
+                  <div class="pack" data-pack>
+                    <div class="pack__half t"><div class="pack__skin"><div class="plogo">RIP<br>VAULT<small>GENESIS</small></div></div></div>
+                    <div class="pack__half b"><div class="pack__skin"><div class="plogo">RIP<br>VAULT<small>GENESIS</small></div></div></div>
+                    <div class="pack__seam"></div>
+                  </div>
+                  <div class="tear-meter"><span></span></div>
+                  <div class="grip-hint"><span class="arr">⇩</span> Grab &amp; drag the pack down to rip</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 02 VAULT -->
+          <div class="slide" data-c="vault">
+            <div class="opener" data-opener>
+              <div class="op-play">
+                <span class="chip chip--legendary box-tag">SECURE PULL · charge to crack</span>
+                <div class="vault-wrap">
+                  <div class="vault" data-vault>
+                    <div class="vault__frame"></div>
+                    <div class="vault__interior"></div>
+                    <div class="vault__leaf l"></div>
+                    <div class="vault__leaf r"></div>
+                    <div class="bolt b1"></div><div class="bolt b2"></div><div class="bolt b3"></div><div class="bolt b4"></div>
+                    <svg class="vault__ring" width="200" height="200" viewBox="0 0 200 200">
+                      <defs><linearGradient id="vgrad" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#25e7ff"/><stop offset="1" stop-color="#ff2e88"/>
+                      </linearGradient></defs>
+                      <circle class="trk" cx="100" cy="100" r="85"/>
+                      <circle class="prog" cx="100" cy="100" r="85" transform="rotate(-90 100 100)"/>
+                    </svg>
+                    <div class="vault__wheel"><i></i><i></i><i></i><div class="vault__hub">🔒</div></div>
+                  </div>
+                  <div class="charge-read">CHARGE <b data-charge>0</b>%</div>
+                  <button class="hold-btn" data-hold><span class="fillbar"></span><span>⚡ HOLD TO CHARGE</span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 03 CAPSULE -->
+          <div class="slide" data-c="capsule">
+            <div class="opener" data-opener>
+              <div class="op-play">
+                <span class="chip chip--epic box-tag">GACHAPON · turn the crank</span>
+                <div class="gacha-wrap">
+                  <div class="machine" data-machine>
+                    <div class="dome" data-dome></div>
+                    <div class="machine__body">
+                      <div class="chute"><span class="ch-label">PRIZE</span></div>
+                      <div class="dropcap" data-dropcap><div class="ch top"></div><div class="ch bot"></div></div>
+                    </div>
+                    <div class="knob" data-knob>↻</div>
+                  </div>
+                  <div class="crank-hint"><span class="sw">↻</span> Turn the crank to dispense</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 04 SPIN -->
+          <div class="slide" data-c="spin">
+            <div class="opener" data-opener>
+              <div class="op-play">
+                <span class="chip chip--rare box-tag">CASE REEL · spin to win</span>
+                <div class="spin-wrap">
+                  <div class="reel" data-reel>
+                    <div class="reel__fade l"></div>
+                    <div class="reel__fade r"></div>
+                    <div class="reel__track" data-track></div>
+                    <div class="reel__marker"></div>
+                  </div>
+                  <button class="btn btn--hot btn--lg spin-cta" data-spin>🎞 SPIN THE CASE</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 05 SUMMON -->
+          <div class="slide" data-c="summon">
+            <div class="opener" data-opener>
+              <div class="op-play">
+                <span class="chip chip--mythic box-tag">SUMMON · channel the circle</span>
+                <div class="summon-wrap">
+                  <div class="summon" data-summon>
+                    <div class="summon-portal"></div>
+                    <div class="ring-r r1"></div><div class="ring-r r2"></div><div class="ring-r r3"></div>
+                    <div class="runes" data-runes></div>
+                    <svg class="constel" data-constel viewBox="0 0 262 262"></svg>
+                    <div class="summon-particles" data-particles></div>
+                    <div class="core" data-core>✦</div>
+                  </div>
+                  <div class="chargemeter"><span></span></div>
+                  <div class="tap-hint"><span class="tp">✦</span> Tap the circle to channel energy</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- shared data ----------
+   Real TCG card art (Pokémon via pokemontcg.io, Yu-Gi-Oh! via YGOPRODeck replica
+   images) downloaded locally to assets/cards/. Reference imagery for concept
+   evaluation only — not for redistribution. Each card is tagged to a rarity tier
+   so pulls stay coherent (a mythic pull surfaces a chase card). */
+var CARDPATH="assets/cards/";
+var CARDS=[
+  {file:"pk-charizard.png",     game:"pokemon", tier:"mythic",    name:"Charizard",              label:"Pokémon TCG · Base Set · Holo"},
+  {file:"yg-blue-eyes.jpg",     game:"yugioh",  tier:"mythic",    name:"Blue-Eyes White Dragon", label:"Yu-Gi-Oh! · LOB · Ultra Rare"},
+  {file:"yg-slifer.jpg",        game:"yugioh",  tier:"mythic",    name:"Slifer the Sky Dragon",  label:"Yu-Gi-Oh! · Egyptian God"},
+  {file:"pk-blastoise.png",     game:"pokemon", tier:"legendary", name:"Blastoise",              label:"Pokémon TCG · Base Set · Holo"},
+  {file:"pk-venusaur.png",      game:"pokemon", tier:"legendary", name:"Venusaur",               label:"Pokémon TCG · Base Set · Holo"},
+  {file:"yg-dark-magician.jpg", game:"yugioh",  tier:"legendary", name:"Dark Magician",          label:"Yu-Gi-Oh! · LOB · Ultra Rare"},
+  {file:"yg-red-eyes.jpg",      game:"yugioh",  tier:"legendary", name:"Red-Eyes B. Dragon",     label:"Yu-Gi-Oh! · Holo"},
+  {file:"pk-mewtwo.png",        game:"pokemon", tier:"epic",      name:"Mewtwo",                 label:"Pokémon TCG · Base Set · Holo"},
+  {file:"pk-alakazam.png",      game:"pokemon", tier:"epic",      name:"Alakazam",               label:"Pokémon TCG · Base Set · Holo"},
+  {file:"yg-dm-girl.jpg",       game:"yugioh",  tier:"epic",      name:"Dark Magician Girl",     label:"Yu-Gi-Oh! · Secret Rare"},
+  {file:"yg-summoned-skull.jpg",game:"yugioh",  tier:"epic",      name:"Summoned Skull",         label:"Yu-Gi-Oh! · MRD · Ultra Rare"},
+  {file:"pk-zapdos.png",        game:"pokemon", tier:"rare",      name:"Zapdos",                 label:"Pokémon TCG · Base Set · Holo"},
+  {file:"pk-gyarados.png",      game:"pokemon", tier:"rare",      name:"Gyarados",               label:"Pokémon TCG · Base Set · Holo"},
+  {file:"pk-machamp.png",       game:"pokemon", tier:"rare",      name:"Machamp",                label:"Pokémon TCG · Base Set · Holo"},
+  {file:"yg-stardust.jpg",      game:"yugioh",  tier:"rare",      name:"Stardust Dragon",        label:"Yu-Gi-Oh! · Synchro · Ultra"},
+  {file:"yg-exodia.jpg",        game:"yugioh",  tier:"rare",      name:"Exodia the Forbidden One",label:"Yu-Gi-Oh! · LOB"}
+];
+function pickCardByTier(tier){
+  var pool=CARDS.filter(function(c){return c.tier===tier;});
+  return pick(pool.length?pool:CARDS);
+}
+var RLABEL={common:"Common",rare:"Rare",epic:"Epic",legendary:"Legend",mythic:"✦ Mythic"};
+var RBIG={common:"COMMON",rare:"RARE PULL",epic:"EPIC PULL!",legendary:"LEGENDARY!",mythic:"MYTHIC PULL!"};
+var RVAR={common:"var(--r-common)",rare:"var(--r-rare)",epic:"var(--r-epic)",legendary:"var(--r-legendary)",mythic:"var(--r-mythic)"};
+var DESC={
+  tear:["🪓","<b>Foil Rip.</b> A real foil pack you physically tear. Grab anywhere and drag down — a holo seam splits along a jagged perforation, the pack shakes harder the closer you get, then both halves fling off and the card erupts in a burst of rays + confetti. Tactile, satisfying, KREAM-meets-gacha."],
+  vault:["🛡","<b>Vault Charge.</b> A neon bank-vault door. Press and <i>hold</i> the charge button — an energy ring fills, the lock-wheel spins up, golden bolts retract one by one and the whole vault rumbles. Let go early and it discharges (tension!). Full charge blasts the door open with a shockwave."],
+  capsule:["🎰","<b>Gacha Crank.</b> Retro gachapon machine. Turn the crank knob — capsules jostle inside the glass dome, one drops down the chute with a bouncy roll, lands in the tray and cracks open into two halves, revealing the card inside. Playful, mechanical, candy-arcade energy."],
+  spin:["🎞","<b>Case Reel.</b> CS:GO-style horizontal roulette. Hit spin and a strip of cards rips past a center marker, blurring, the marker flashing each rarity color as it passes, then easing to a dramatic stop on your prize. Pure anticipation engineering."],
+  summon:["✦","<b>Summon Ritual.</b> A mystical summoning circle. Tap to channel — each tap pulls a burst of particles into the core, lights a constellation node and links the star-lines, spinning the rune rings faster. Fill the meter and a portal of light blooms, materializing the card. Premium, ethereal, holo-heavy."]
+};
+
+function rint(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
+function pick(a){return a[rint(0,a.length-1)];}
+function fmt(n){return n.toLocaleString("en-US");}
+function priceFor(r){return({common:rint(8,60),rare:rint(60,280),epic:rint(280,800),legendary:rint(800,2400),mythic:rint(2400,9000)})[r];}
+
+/* weighted pull — tuned for demo delight */
+function pullRarity(){
+  var roll=Math.random()*100;
+  if(roll<16) return "mythic";
+  if(roll<40) return "legendary";
+  if(roll<74) return "epic";
+  return "rare";
+}
+function pullCard(){
+  var r=pullRarity();
+  return {r:r,card:pickCardByTier(r),price:priceFor(r),num:rint(1,999),total:pick([100,250,500,1000])};
+}
+function cardMarkup(card){
+  var rc=card.card;
+  return '<div class="tcard tcard--'+card.r+'">'
+    +'<div class="tcard__art"><img src="'+CARDPATH+rc.file+'" alt="'+rc.name+'" onerror="this.remove()"></div>'
+    +'<div class="tcard__foil"></div>'
+    +'</div>';
+}
+
+/* ---------- toast ---------- */
+var toastEl=document.getElementById("toast"),toastT;
+function toast(m){toastEl.textContent=m;toastEl.classList.add("show");clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove("show");},2400);}
+
+/* ---------- opener scaffold (fx + reveal injected once) ---------- */
+function scaffold(op){
+  var fx=document.createElement("div");fx.className="op-fx";
+  fx.innerHTML='<div class="rays"></div><div class="flash"></div><div class="confetti"></div>';
+  var rev=document.createElement("div");rev.className="op-reveal";
+  rev.innerHTML='<div class="rarity-banner"><span data-banner></span></div>'
+    +'<div class="reveal-card" data-revcard></div>'
+    +'<div class="reveal-info" data-revinfo></div>'
+    +'<div class="reveal-acts">'
+    +'<button class="btn btn--cyan" data-toast="Sent to your global vault">⊕ Keep in Vault</button>'
+    +'<button class="btn btn--lime" data-toast="Listed at lowest ask">⇅ Quick-list</button>'
+    +'<button class="btn btn--ghost" data-again>↻ Open again</button>'
+    +'</div>';
+  op.insertBefore(fx,op.firstChild);
+  op.appendChild(rev);
+}
+function spawnConfetti(op,intensity){
+  var c=op.querySelector(".confetti");if(!c)return;c.innerHTML="";
+  var cols=["#ff2e88","#25e7ff","#c4ff3d","#ffc24a","#b06bff","#ffffff"];
+  var n=intensity||60;
+  for(var i=0;i<n;i++){
+    var s=document.createElement("i");
+    s.style.left=Math.random()*100+"%";
+    s.style.background=cols[i%cols.length];
+    s.style.animation="confettiFall "+(1+Math.random()*1.3)+"s "+(Math.random()*.45)+"s var(--ease) forwards";
+    s.style.opacity="1";
+    c.appendChild(s);
+  }
+}
+function flashGo(op){var f=op.querySelector(".flash");if(!f)return;f.classList.remove("go");void f.offsetWidth;f.classList.add("go");}
+
+/* reveal the prize inside an opener */
+function reveal(op,card){
+  op.classList.add("revealing");
+  op.dataset.r=card.r;
+  op.querySelector("[data-banner]").textContent=RBIG[card.r];
+  op.querySelector("[data-revcard]").innerHTML=cardMarkup(card);
+  var rc=card.card;
+  op.querySelector("[data-revinfo]").innerHTML=
+    '<div class="ri-name">'+rc.name+' <span class="chip chip--'+card.r+'">'+RLABEL[card.r]+'</span></div>'
+    +'<div class="ri-meta">'+rc.label+' · #'+String(card.num).padStart(4,"0")+'/'+card.total+' · PSA 10 · vaulted 🇸🇬</div>'
+    +'<div class="ri-price">Est. vault value <b>₮ '+fmt(card.price)+'</b></div>';
+  flashGo(op);
+  spawnConfetti(op,card.r==="mythic"?90:card.r==="legendary"?70:55);
+  op.classList.add("revealed");
+}
+function resetOpener(op){
+  op.classList.remove("revealed","revealing");
+  delete op.dataset.r;
+  var c=op.querySelector(".confetti");if(c)c.innerHTML="";
+}
+
+/* ============================================================
+   CONCEPT 1 · TEAR
+   ============================================================ */
+function initTear(slide){
+  var op=slide.querySelector("[data-opener]");
+  var pack=slide.querySelector("[data-pack]");
+  var meter=slide.querySelector(".tear-meter");
+  var dragging=false,startY=0,p=0,done=false,pid=null;
+  function setP(v){
+    p=Math.max(0,Math.min(1,v));
+    pack.style.setProperty("--tear",p.toFixed(3));
+    meter.style.setProperty("--m",p.toFixed(3));
+    pack.classList.toggle("shaking",p>0.45&&p<0.999&&dragging);
+  }
+  function down(e){
+    if(done)return;
+    dragging=true;startY=(e.touches?e.touches[0].clientY:e.clientY);
+    pack.classList.add("dragging");
+    pid=e.pointerId; if(pack.setPointerCapture&&pid!=null){try{pack.setPointerCapture(pid);}catch(x){}}
+  }
+  function move(e){
+    if(!dragging||done)return;
+    var y=(e.touches?e.touches[0].clientY:e.clientY);
+    setP((y-startY)/(pack.offsetHeight*0.78));
+    if(p>=0.97)finish();
+  }
+  function up(){
+    if(done){dragging=false;return;}
+    dragging=false;pack.classList.remove("dragging","shaking");
+    if(p<0.97)setP(0);
+  }
+  function finish(){
+    done=true;dragging=false;
+    pack.classList.remove("dragging","shaking");
+    pack.style.setProperty("--tear","1");
+    pack.classList.add("ripping");
+    setTimeout(function(){reveal(op,pullCard());},470);
+  }
+  pack.addEventListener("pointerdown",down);
+  pack.addEventListener("pointermove",move);
+  pack.addEventListener("pointerup",up);
+  pack.addEventListener("pointercancel",up);
+  slide._reset=function(){
+    done=false;dragging=false;
+    pack.classList.remove("ripping","shaking","dragging");
+    setP(0);
+  };
+}
+
+/* ============================================================
+   CONCEPT 2 · VAULT
+   ============================================================ */
+function initVault(slide){
+  var op=slide.querySelector("[data-opener]");
+  var vault=slide.querySelector("[data-vault]");
+  var ring=slide.querySelector(".prog");
+  var readout=slide.querySelector("[data-charge]");
+  var btn=slide.querySelector("[data-hold]");
+  var fill=btn.querySelector(".fillbar");
+  var bolts=slide.querySelectorAll(".bolt");
+  var wheel=slide.querySelector(".vault__wheel");
+  var C=534,charge=0,holding=false,opened=false,raf=null,last=0,spin=0;
+  function tick(t){
+    if(!last)last=t;var dt=(t-last)/1000;last=t;
+    if(holding)charge+=dt/1.7;        // ~1.7s to full
+    else charge-=dt/0.6;              // quick discharge
+    charge=Math.max(0,Math.min(1,charge));
+    spin+=dt*(120+charge*900);
+    apply();
+    if(charge>=1&&!opened){openVault();return;}
+    if(holding||charge>0){raf=requestAnimationFrame(tick);}
+    else{last=0;raf=null;}
+  }
+  function apply(){
+    ring.style.strokeDashoffset=(C*(1-charge)).toFixed(1);
+    readout.textContent=Math.round(charge*100);
+    fill.style.width=(charge*100)+"%";
+    wheel.style.setProperty("--spin",spin.toFixed(1)+"deg");
+    // rumble
+    var amp=charge*charge*5;
+    vault.style.transform="translate("+((Math.random()-.5)*amp).toFixed(1)+"px,"+((Math.random()-.5)*amp).toFixed(1)+"px)";
+    // bolts retract progressively
+    var th=[0.2,0.4,0.6,0.8];
+    for(var i=0;i<bolts.length;i++)bolts[i].classList.toggle("out",charge>th[i]);
+  }
+  function start(e){
+    if(opened)return; e.preventDefault();
+    holding=true;btn.classList.add("holding");
+    if(!raf){last=0;raf=requestAnimationFrame(tick);}
+  }
+  function stop(){holding=false;btn.classList.remove("holding");}
+  function openVault(){
+    opened=true;holding=false;btn.classList.remove("holding");
+    vault.style.transform="";
+    vault.classList.add("open");
+    flashGo(op);
+    setTimeout(function(){reveal(op,pullCard());},560);
+  }
+  btn.addEventListener("pointerdown",start);
+  window.addEventListener("pointerup",stop);
+  btn.addEventListener("pointerleave",stop);
+  slide._reset=function(){
+    if(raf)cancelAnimationFrame(raf);raf=null;last=0;
+    charge=0;spin=0;holding=false;opened=false;
+    vault.classList.remove("open");vault.style.transform="";
+    btn.classList.remove("holding");
+    ring.style.strokeDashoffset=C;readout.textContent="0";fill.style.width="0%";
+    bolts.forEach(function(b){b.classList.remove("out");});
+  };
+}
+
+/* ============================================================
+   CONCEPT 3 · CAPSULE
+   ============================================================ */
+function initCapsule(slide){
+  var op=slide.querySelector("[data-opener]");
+  var dome=slide.querySelector("[data-dome]");
+  var knob=slide.querySelector("[data-knob]");
+  var drop=slide.querySelector("[data-dropcap]");
+  var caps=["#ff2e88","#25e7ff","#c4ff3d","#ffc24a","#b06bff","#ff7a3d","#6ff0ff"];
+  var busy=false,turns=0;
+  // fill dome with bouncing capsules
+  function fillDome(){
+    dome.innerHTML="";
+    for(var i=0;i<7;i++){
+      var d=document.createElement("div");d.className="cap";
+      d.style.setProperty("--cc",caps[i]);
+      d.style.left=(12+Math.random()*66)+"%";
+      d.style.top=(28+Math.random()*52)+"%";
+      d.style.animation="capJostle "+(2+Math.random())+"s ease-in-out infinite";
+      d.style.animationDelay=(-Math.random()*2)+"s";
+      dome.appendChild(d);
+    }
+  }
+  function crank(){
+    if(busy)return;
+    turns++;
+    knob.style.transform="rotate("+(turns*360)+"deg)";
+    dome.classList.remove("jostle");void dome.offsetWidth;dome.classList.add("jostle");
+    busy=true;
+    var card=pullCard();
+    drop.querySelector(".ch.top").style.background=RVAR[card.r];
+    // drop after the jostle settles
+    setTimeout(function(){
+      drop.style.opacity="1";
+      drop.classList.add("falling");
+    },430);
+    setTimeout(function(){       // crack open
+      drop.classList.add("cracking");
+      flashGo(op);
+    },1500);
+    setTimeout(function(){reveal(op,card);},1900);
+  }
+  knob.addEventListener("click",crank);
+  fillDome();
+  slide._reset=function(){
+    busy=false;
+    drop.style.opacity="0";
+    drop.classList.remove("falling","cracking");
+    drop.querySelector(".ch.top").style.transform="";
+    drop.querySelector(".ch.bot").style.transform="";
+    fillDome();
+  };
+}
+
+/* ============================================================
+   CONCEPT 4 · SPIN (case reel)
+   ============================================================ */
+function initSpin(slide){
+  var op=slide.querySelector("[data-opener]");
+  var reel=slide.querySelector("[data-reel]");
+  var track=slide.querySelector("[data-track]");
+  var marker=slide.querySelector(".reel__marker");
+  var btn=slide.querySelector("[data-spin]");
+  var spinning=false;
+  function mini(card){
+    return '<div class="mcard" style="--mc:'+RVAR[card.r]+'">'
+      +'<img src="'+CARDPATH+card.card.file+'" alt="" onerror="this.style.opacity=0">'
+      +'<div class="mr">'+RLABEL[card.r].replace("✦ ","")+'</div></div>';
+  }
+  var WIN_INDEX=44;
+  function build(winner){
+    var html="";
+    for(var i=0;i<60;i++){
+      var card;
+      if(i===WIN_INDEX){card=winner;}
+      else{var r=pullRarity();card={r:r,card:pickCardByTier(r)};}
+      html+=mini(card);
+    }
+    track.innerHTML=html;
+  }
+  function setMarkerColor(col){
+    marker.style.background="linear-gradient("+col+",var(--cyan))";
+    marker.style.setProperty("box-shadow","0 0 14px "+col);
+  }
+  function spin(){
+    if(spinning)return;spinning=true;
+    var full=pullCard();
+    build(full);
+    reel.classList.add("spinning");
+    // measure geometry
+    var first=track.children[0];
+    var cw=first.getBoundingClientRect().width;
+    var gap=12, step=cw+gap;
+    var center=reel.clientWidth/2;
+    var jitter=(Math.random()-0.5)*(cw*0.5);
+    var endX=-(WIN_INDEX*step + cw/2 - center) + jitter;
+    var startX=0;
+    var dur=4200, t0=performance.now(), lastIdx=-1;
+    track.style.transform="translateY(-50%) translateX(0px)";
+    function easeOutQuint(x){return 1-Math.pow(1-x,5);}
+    function frame(now){
+      var t=Math.min(1,(now-t0)/dur);
+      var x=startX+(endX-startX)*easeOutQuint(t);
+      track.style.transform="translateY(-50%) translateX("+x+"px)";
+      // which card under the center marker -> flash its rarity color
+      var idx=Math.round((-x+center-cw/2)/step);
+      if(idx!==lastIdx && idx>=0 && idx<track.children.length){
+        lastIdx=idx;
+        var el=track.children[idx];
+        var col=getComputedStyle(el).getPropertyValue("--mc")||"var(--cyan)";
+        setMarkerColor(col.trim());
+      }
+      if(t<1){requestAnimationFrame(frame);}
+      else{land(full);}
+    }
+    requestAnimationFrame(frame);
+  }
+  function land(full){
+    reel.classList.remove("spinning");
+    var win=track.children[WIN_INDEX];
+    if(win)win.classList.add("win");
+    setMarkerColor(RVAR[full.r]);
+    flashGo(op);
+    setTimeout(function(){reveal(op,full);},780);
+    spinning=false;
+  }
+  btn.addEventListener("click",spin);
+  build({r:"mythic",card:pickCardByTier("mythic")}); // initial filler strip
+  slide._reset=function(){
+    spinning=false;
+    reel.classList.remove("spinning");
+    track.style.transition="none";
+    track.style.transform="translateY(-50%) translateX(0px)";
+    setMarkerColor("var(--lime)");
+    build({r:"mythic",card:pickCardByTier("mythic")});
+  };
+}
+
+/* ============================================================
+   CONCEPT 5 · SUMMON
+   ============================================================ */
+function initSummon(slide){
+  var op=slide.querySelector("[data-opener]");
+  var summon=slide.querySelector("[data-summon]");
+  var core=slide.querySelector("[data-core]");
+  var runes=slide.querySelector("[data-runes]");
+  var constel=slide.querySelector("[data-constel]");
+  var particles=slide.querySelector("[data-particles]");
+  var meter=slide.querySelector(".chargemeter");
+  var GLYPHS=["ᚠ","ᚱ","ᛉ","ᛟ","ᚦ","ᛞ","ᛃ","ᛚ"];
+  var NODES=7,CX=131,CY=131,R=96;
+  var charge=0,taps=0,summoned=false;
+  var nodePts=[];
+  function layout(){
+    runes.innerHTML="";nodePts=[];constel.innerHTML="";
+    for(var i=0;i<8;i++){
+      var ang=(i/8)*Math.PI*2;
+      var b=document.createElement("b");
+      b.textContent=GLYPHS[i];
+      b.style.transform="rotate("+(i/8*360)+"deg) translate(118px) rotate(-"+(i/8*360)+"deg)";
+      runes.appendChild(b);
+    }
+    for(var j=0;j<NODES;j++){
+      var a=(j/NODES)*Math.PI*2 - Math.PI/2;
+      nodePts.push([CX+Math.cos(a)*R, CY+Math.sin(a)*R]);
+    }
+  }
+  function tap(e){
+    if(summoned)return;
+    e.preventDefault();
+    taps++;
+    charge=Math.min(1,charge+1/ (NODES+1));
+    meter.style.setProperty("--c",(charge*100)+"%");
+    core.classList.remove("knock");void core.offsetWidth;core.classList.add("knock");
+    summon.classList.add("charging");
+    burstParticles();
+    lightNode(taps);
+    if(charge>=0.999)finish();
+  }
+  function burstParticles(){
+    for(var i=0;i<12;i++){
+      var ang=Math.random()*Math.PI*2, rad=90+Math.random()*40;
+      var sx=Math.cos(ang)*rad, sy=Math.sin(ang)*rad;
+      var p=document.createElement("i");
+      var cols=["#25e7ff","#ff2e88","#c4ff3d","#b06bff"];
+      p.style.background=p.style.boxShadow="0 0 8px "+cols[i%4];
+      p.style.background=cols[i%4];
+      p.style.left="50%";p.style.top="50%";
+      particles.appendChild(p);
+      p.animate([
+        {transform:"translate("+sx+"px,"+sy+"px) scale(.4)",opacity:0},
+        {opacity:1,offset:.2},
+        {transform:"translate(0,0) scale(1.1)",opacity:0}
+      ],{duration:520+Math.random()*180,easing:"cubic-bezier(.4,0,.2,1)"}).onfinish=function(ev){
+        if(p.parentNode)p.parentNode.removeChild(p);
+      };
+    }
+  }
+  function lightNode(idx){
+    if(idx>NODES)return;
+    var pt=nodePts[(idx-1)%NODES];
+    var c=document.createElementNS("http://www.w3.org/2000/svg","circle");
+    c.setAttribute("cx",pt[0]);c.setAttribute("cy",pt[1]);c.setAttribute("r","4");
+    constel.appendChild(c);
+    if(idx>1){
+      var prev=nodePts[(idx-2)%NODES];
+      var ln=document.createElementNS("http://www.w3.org/2000/svg","line");
+      ln.setAttribute("x1",prev[0]);ln.setAttribute("y1",prev[1]);
+      ln.setAttribute("x2",pt[0]);ln.setAttribute("y2",pt[1]);
+      var len=Math.hypot(pt[0]-prev[0],pt[1]-prev[1]);
+      ln.setAttribute("stroke-dasharray",len);ln.setAttribute("stroke-dashoffset",len);
+      constel.appendChild(ln);
+      ln.animate([{strokeDashoffset:len},{strokeDashoffset:0}],{duration:280,easing:"ease-out",fill:"forwards"});
+    }
+  }
+  function finish(){
+    summoned=true;
+    // close the ring back to the first node
+    var first=nodePts[0], last=nodePts[(taps-1)%NODES];
+    var ln=document.createElementNS("http://www.w3.org/2000/svg","line");
+    ln.setAttribute("x1",last[0]);ln.setAttribute("y1",last[1]);
+    ln.setAttribute("x2",first[0]);ln.setAttribute("y2",first[1]);
+    constel.appendChild(ln);
+    summon.classList.add("summoned");
+    flashGo(op);
+    setTimeout(function(){reveal(op,pullCard());},760);
+  }
+  summon.addEventListener("pointerdown",tap);
+  layout();
+  slide._reset=function(){
+    charge=0;taps=0;summoned=false;
+    summon.classList.remove("summoned","charging");
+    meter.style.setProperty("--c","0%");
+    particles.innerHTML="";
+    layout();
+  };
+}
+
+/* ============================================================
+   WIRING
+   ============================================================ */
+var INITS={tear:initTear,vault:initVault,capsule:initCapsule,spin:initSpin,summon:initSummon};
+var ORDER=["tear","vault","capsule","spin","summon"];
+var slides={},current="tear";
+document.querySelectorAll(".slide").forEach(function(sl){
+  var key=sl.dataset.c;
+  scaffold(sl.querySelector("[data-opener]"));
+  slides[key]=sl;
+  INITS[key](sl);
+});
+
+function setDesc(key){
+  var d=DESC[key];
+  document.querySelector("#desc .dico").textContent=d[0];
+  document.querySelector("#desc .dtxt").innerHTML=d[1];
+}
+function activate(key){
+  current=key;
+  ORDER.forEach(function(k){
+    slides[k].classList.toggle("on",k===key);
+    document.querySelector('.tab[data-c="'+k+'"]').classList.toggle("on",k===key);
+  });
+  // reset the concept we just switched to so it's fresh
+  var sl=slides[key];
+  resetOpener(sl.querySelector("[data-opener]"));
+  if(sl._reset)sl._reset();
+  setDesc(key);
+}
+
+document.getElementById("tabs").addEventListener("click",function(e){
+  var t=e.target.closest(".tab");if(!t)return;activate(t.dataset.c);
+});
+document.addEventListener("keydown",function(e){
+  if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight")return;
+  var i=ORDER.indexOf(current);
+  i=(e.key==="ArrowRight")?(i+1)%ORDER.length:(i+ORDER.length-1)%ORDER.length;
+  activate(ORDER[i]);
+});
+
+// delegated actions: toast + open-again
+document.addEventListener("click",function(e){
+  var tt=e.target.closest("[data-toast]");
+  if(tt){toast(tt.dataset.toast);return;}
+  var ag=e.target.closest("[data-again]");
+  if(ag){
+    var sl=slides[current];
+    resetOpener(sl.querySelector("[data-opener]"));
+    if(sl._reset)sl._reset();
+    return;
+  }
+});
+
+setDesc("tear");
+
+// deep-link a concept for sharing / screenshots:  ...?c=vault
+var qc=new URLSearchParams(location.search).get("c");
+if(qc&&slides[qc])activate(qc);
+})();
+</script>
+</body>
+</html>
